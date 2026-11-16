@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090B16">
+<title>PROMPTINO | پرامپتی نو</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238257F5'/%3E%3Cstop offset='.55' stop-color='%2339A9FF'/%3E%3Cstop offset='1' stop-color='%2333E0FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M60 6 L104 30 L104 78 L60 114 L16 78 L16 30 Z' fill='%23090B16' stroke='url(%23g)' stroke-width='6'/%3E%3Cpath d='M45 82 V38 H64 C75 38 80 44 80 52 C80 60 75 66 64 66 H55' fill='none' stroke='url(%23g)' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090B16; --bg-2:#11152A;
+  --card:rgba(255,255,255,.06); --card-hover:rgba(255,255,255,.115);
+  --stroke:rgba(255,255,255,.12); --stroke-soft:rgba(255,255,255,.075);
+  --text:#FFFFFF; --muted:#A5AAC0; --muted-2:#7D839E;
+  --primary:#8257F5; --secondary:#39A9FF; --cyan:#33E0FF;
+  --myket:#0091EA; --myket-2:#00B0FF; --myket-3:#00E5FF;
+  --danger:#FF5C7A; --success:#3BE8B0; --warning:#FFC857;
+  --radius:22px; --radius-lg:30px;
+  --editor-font-size:13px;
+  --shadow:0 20px 60px rgba(0,0,0,.35);
+  --shadow-glow:0 0 0 1px rgba(130,87,245,.14), 0 20px 70px rgba(130,87,245,.16);
+  --ease:cubic-bezier(.22,.8,.28,1);
+  --font:'Vazirmatn',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+body.light{
+  --bg:#F3F5FF; --bg-2:#E9EDFF;
+  --card:rgba(255,255,255,.72); --card-hover:rgba(255,255,255,.96);
+  --stroke:rgba(18,26,60,.10); --stroke-soft:rgba(18,26,60,.065);
+  --text:#0B0E1A; --muted:#5B6075; --muted-2:#7A8096;
+  --shadow:0 20px 60px rgba(36,46,100,.12);
+  --shadow-glow:0 0 0 1px rgba(130,87,245,.12),0 20px 60px rgba(130,87,245,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:hidden}
+body{
+  font-family:var(--font);
+  background:
+    radial-gradient(1100px 760px at 92% -8%,rgba(130,87,245,.18),transparent 60%),
+    radial-gradient(900px 680px at -12% 18%,rgba(57,169,255,.13),transparent 60%),
+    radial-gradient(800px 600px at 50% 110%,rgba(51,224,255,.07),transparent 60%),
+    var(--bg);
+  color:var(--text);min-height:100vh;
+  transition:background .45s var(--ease),color .45s var(--ease);
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+svg{flex-shrink:0}
+.hidden{display:none!important}
+::selection{background:rgba(130,87,245,.45);color:#fff}
+:focus-visible{outline:2px solid var(--secondary);outline-offset:3px}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:99px}
+
+/* SPLASH */
+#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:hidden;background:radial-gradient(900px 700px at 50% 10%,rgba(130,87,245,.26),transparent 60%),radial-gradient(700px 600px at 20% 80%,rgba(57,169,255,.16),transparent 60%),#070914;transition:opacity .7s var(--ease),visibility .7s var(--ease),transform .7s var(--ease)}
+#splash.exit{opacity:0;visibility:hidden;transform:scale(1.04)}
+#splashParticles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.splash-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px;text-align:center}
+.splash-logo-wrap{position:relative;width:132px;height:132px;display:grid;place-items:center}
+.splash-logo-glow{position:absolute;inset:-16px;border-radius:40px;background:conic-gradient(from 0deg,rgba(130,87,245,.7),rgba(57,169,255,.55),rgba(51,224,255,.5),rgba(130,87,245,.7));filter:blur(26px);opacity:.72;animation:spin 7s linear infinite}
+.splash-logo{width:126px;height:126px;position:relative;z-index:2;filter:drop-shadow(0 0 24px rgba(130,87,245,.55));animation:floatLogo 3.4s ease-in-out infinite}
+.splash-title{font-size:clamp(30px,8vw,42px);font-weight:900;letter-spacing:.18em;background:linear-gradient(120deg,#fff 8%,#B9A5FF 38%,#39A9FF 68%,#33E0FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.splash-fa{font-size:20px;font-weight:800;color:#D9D2FF;margin-top:-8px}
+.splash-tagline{font-size:13px;color:#A5AAC0}
+.splash-progress{width:min(240px,64vw);height:6px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.08);margin-top:8px}
+.splash-progress i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--secondary),var(--cyan));box-shadow:0 0 18px rgba(57,169,255,.7);transition:width .45s var(--ease)}
+.splash-percent{font-size:11px;color:#7D839E;letter-spacing:.12em}
+
+/* AMBIENT */
+.ambient-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:blobFloat 18s ease-in-out infinite alternate}
+.blob.b1{width:380px;height:380px;background:rgba(130,87,245,.55);top:-120px;inset-inline-end:-80px}
+.blob.b2{width:340px;height:340px;background:rgba(57,169,255,.40);top:34%;inset-inline-start:-120px;animation-delay:-6s}
+.blob.b3{width:300px;height:300px;background:rgba(51,224,255,.25);bottom:-100px;inset-inline-end:20%;animation-delay:-11s}
+
+/* SHELL */
+#app{position:relative;z-index:1;min-height:100vh}
+.app-shell{width:min(1180px,100%);margin:0 auto;padding:0 clamp(12px,3vw,26px) calc(120px + env(safe-area-inset-bottom))}
+.app-header{position:sticky;top:0;z-index:80;background:rgba(9,11,22,.58);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-bottom:1px solid var(--stroke-soft)}
+body.light .app-header{background:rgba(243,245,255,.68)}
+.header-inner{width:min(1180px,100%);margin:0 auto;padding:12px clamp(12px,3vw,26px);display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex-shrink:0}
+.brand-text{display:flex;flex-direction:column;line-height:1.05;min-width:0}
+.brand-text strong{font-size:13px;letter-spacing:.14em;font-weight:900;white-space:nowrap}
+.brand-text span{font-size:9px;color:var(--muted);white-space:nowrap}
+.header-title{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-spacer{flex:1}
+.header-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:40px;height:40px;border-radius:14px;display:inline-grid;place-items:center;background:var(--card);border:1px solid var(--stroke);color:var(--text);transition:transform .22s var(--ease),background .22s,border-color .22s,box-shadow .22s}
+.icon-btn:hover{background:var(--card-hover);border-color:rgba(130,87,245,.45);box-shadow:0 0 22px rgba(130,87,245,.16)}
+.icon-btn:active{transform:scale(.93)}
+.icon-btn svg{width:19px;height:19px}
+
+/* PROMPTINO LOGO — LIVE */
+.brand-logo-wrap{position:relative;width:40px;height:40px;display:grid;place-items:center;flex-shrink:0}
+.brand-logo-wrap::before{content:'';position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,rgba(130,87,245,.85),rgba(57,169,255,.6),rgba(51,224,255,.75),rgba(130,87,245,.85));filter:blur(9px);opacity:.55;animation:brandHaloSpin 7s linear infinite,brandHaloBreath 3s ease-in-out infinite;z-index:0}
+.brand-logo-wrap::after{content:'';position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(57,169,255,.55);opacity:0;animation:brandRingPulse 2.6s ease-out infinite;z-index:1;pointer-events:none}
+.brand-logo{position:relative;z-index:2;width:36px;height:36px;filter:drop-shadow(0 0 8px rgba(130,87,245,.65));animation:brandLogoAlive 3.2s ease-in-out infinite}
+@keyframes brandHaloSpin{to{transform:rotate(360deg)}}
+@keyframes brandHaloBreath{0%,100%{opacity:.4}50%{opacity:.85}}
+@keyframes brandRingPulse{0%{transform:scale(.7);opacity:.95;border-color:rgba(57,169,255,.85)}70%{opacity:.25}100%{transform:scale(1.5);opacity:0;border-color:rgba(57,169,255,0)}}
+@keyframes brandLogoAlive{0%,100%{transform:scale(1) rotate(0deg);filter:drop-shadow(0 0 8px rgba(130,87,245,.65))}50%{transform:scale(1.08) rotate(-2.5deg);filter:drop-shadow(0 0 16px rgba(130,87,245,1)) drop-shadow(0 0 28px rgba(57,169,255,.55))}}
+
+/* MYKET HEADER BADGE — LIVE */
+.myket-badge{display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:linear-gradient(135deg,rgba(0,145,234,.60),rgba(0,176,255,.38));border:1px solid rgba(0,200,255,.70);font-size:9.5px;font-weight:800;color:#E6F9FF;white-space:nowrap;position:relative;overflow:hidden;flex-shrink:0;animation:myketBadgeFloat 4s ease-in-out infinite,myketBadgeGlow 2.4s ease-in-out infinite;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 22px rgba(0,145,234,.55),0 0 0 1px rgba(0,229,255,.22),inset 0 1px 0 rgba(255,255,255,.25)}
+.myket-badge::before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:badgeShimmer 3s ease-in-out infinite;pointer-events:none}
+.myket-badge-dot{width:6px;height:6px;border-radius:50%;background:#00E5FF;box-shadow:0 0 8px #00E5FF,0 0 16px rgba(0,229,255,.9);animation:myketLiveDot 1.2s ease-in-out infinite;flex-shrink:0;position:relative;z-index:1}
+.myket-badge img{width:14px;height:14px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(0,229,255,.95));position:relative;z-index:1;animation:myketImgPulse 2.4s ease-in-out infinite}
+.myket-badge span:not(.myket-badge-dot){position:relative;z-index:1;text-shadow:0 0 8px rgba(0,229,255,.45)}
+@keyframes myketBadgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes myketBadgeGlow{0%,100%{box-shadow:0 4px 22px rgba(0,145,234,.55),0 0 0 1px rgba(0,229,255,.22),inset 0 1px 0 rgba(255,255,255,.25)}50%{box-shadow:0 6px 34px rgba(0,176,255,.85),0 0 0 2px rgba(0,229,255,.42),0 0 26px rgba(0,229,255,.55),inset 0 1px 0 rgba(255,255,255,.35)}}
+@keyframes myketLiveDot{0%,100%{opacity:1;box-shadow:0 0 10px #00E5FF,0 0 16px rgba(0,229,255,.85)}50%{opacity:.35;box-shadow:0 0 4px #00E5FF,0 0 8px rgba(0,229,255,.5)}}
+@keyframes myketImgPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 12px rgba(0,176,255,.85))}50%{transform:scale(1.06);filter:drop-shadow(0 0 22px rgba(0,176,255,1))}}
+@keyframes badgeShimmer{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+
+/* PAGES */
+.page{display:none}
+.page.active{display:block;animation:pageIn .48s var(--ease)}
+.page-inner{padding-top:18px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:22px 0 12px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(15px,4.4vw,19px);font-weight:900}
+.section-head p{font-size:11.5px;color:var(--muted);margin-top:3px}
+.section-head .link-btn{font-size:11px;color:var(--secondary);font-weight:700}
+.grid{display:grid;gap:12px}
+.grid.ai-grid{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.grid.feature-grid{grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr))}
+.grid.quick-grid{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))}
+.grid.more-grid{grid-template-columns:repeat(auto-fill,minmax(min(185px,100%),1fr))}
+.glass-card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);box-shadow:var(--shadow);transition:transform .28s var(--ease),border-color .28s,background .28s,box-shadow .28s}
+.glass-card::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(140deg,rgba(255,255,255,.10),transparent 34%,transparent 66%,rgba(130,87,245,.06));opacity:.7}
+.glass-card:hover{transform:translateY(-4px);border-color:rgba(130,87,245,.42);background:var(--card-hover);box-shadow:var(--shadow-glow)}
+.glass-card:active{transform:scale(.985)}
+.card-pad{padding:15px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 15px;border-radius:14px;font-size:12px;font-weight:800;white-space:nowrap;border:1px solid transparent;position:relative;overflow:hidden;transition:transform .2s var(--ease),box-shadow .25s,background .25s,border-color .25s}
+.btn:active{transform:scale(.95)}
+.btn svg{width:16px;height:16px}
+.btn-primary{color:#fff;background:linear-gradient(135deg,var(--primary),var(--secondary));box-shadow:0 10px 28px rgba(130,87,245,.32),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-ghost{background:var(--card);border-color:var(--stroke);color:var(--text)}
+.btn-ghost:hover{background:var(--card-hover);border-color:rgba(57,169,255,.4)}
+.btn-danger{background:rgba(255,92,122,.12);border-color:rgba(255,92,122,.3);color:#FF8CA0}
+.btn-sm{min-height:34px;padding:0 11px;font-size:10.5px;border-radius:11px}
+.btn-block{width:100%}
+.badge{display:inline-flex;align-items:center;gap:5px;width:fit-content;padding:3px 8px;border-radius:99px;font-size:9.5px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.055);border:1px solid var(--stroke-soft)}
+.badge.primary{color:#CDBDFF;background:rgba(130,87,245,.13);border-color:rgba(130,87,245,.3)}
+.badge.cyan{color:#9DF0FF;background:rgba(51,224,255,.10);border-color:rgba(51,224,255,.24)}
+.badge.warning{color:#FFE6A3;background:rgba(255,200,87,.10);border-color:rgba(255,200,87,.24)}
+
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:11px;font-weight:700;color:var(--muted)}
+.input,.select,.textarea{width:100%;min-height:42px;padding:9px 12px;border-radius:13px;border:1px solid var(--stroke);background:rgba(255,255,255,.045);color:var(--text);font-size:12.5px;outline:none;transition:border-color .22s,box-shadow .22s}
+body.light .input,body.light .select,body.light .textarea{background:rgba(255,255,255,.6)}
+.input::placeholder,.textarea::placeholder{color:var(--muted-2)}
+.input:focus,.select:focus,.textarea:focus{border-color:rgba(57,169,255,.6);box-shadow:0 0 0 3px rgba(57,169,255,.12)}
+.textarea{min-height:82px;resize:vertical;line-height:1.8}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.form-grid .full{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 11px;border-radius:99px;font-size:10.5px;font-weight:700;color:var(--muted);background:var(--card);border:1px solid var(--stroke);transition:all .22s var(--ease);white-space:nowrap}
+.chip:hover{color:var(--text);border-color:rgba(130,87,245,.4)}
+.chip.active{color:#fff;background:linear-gradient(135deg,rgba(130,87,245,.85),rgba(57,169,255,.7));border-color:rgba(130,87,245,.6)}
+.stagger{animation:cardIn .55s var(--ease) both;animation-delay:calc(var(--i,0) * 55ms)}
+.empty-state{padding:30px 16px;text-align:center;border-radius:var(--radius);border:1px dashed var(--stroke);background:rgba(255,255,255,.025)}
+.empty-state h4{font-size:12.5px;font-weight:800;margin-bottom:4px}
+.empty-state p{font-size:11px;color:var(--muted);line-height:1.8}
+
+/* HOME */
+.hero{position:relative;overflow:hidden;border-radius:var(--radius-lg);padding:clamp(18px,5vw,30px);background:radial-gradient(600px 300px at 100% 0%,rgba(57,169,255,.24),transparent 65%),radial-gradient(500px 300px at 0% 100%,rgba(130,87,245,.26),transparent 65%),linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.14);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.12)}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.hero-greeting{font-size:11.5px;color:var(--muted);font-weight:600}
+.hero-greeting strong{color:var(--text)}
+.hero h1{font-size:clamp(20px,6vw,32px);line-height:1.35;font-weight:900;margin-top:6px;position:relative;z-index:1}
+.hero h1 .grad{background:linear-gradient(120deg,#fff,#C9B7FF 34%,#39A9FF 70%,#33E0FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:12px;line-height:1.9;color:var(--muted);margin-top:7px;max-width:560px;position:relative;z-index:1}
+.hero-search{display:flex;align-items:center;gap:9px;margin-top:16px;padding:11px 13px;border-radius:16px;background:rgba(7,10,22,.36);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(14px);cursor:pointer;position:relative;z-index:1;transition:border-color .22s,transform .22s}
+body.light .hero-search{background:rgba(255,255,255,.55)}
+.hero-search:hover{border-color:rgba(57,169,255,.5)}
+.hero-search svg{width:17px;height:17px;color:var(--secondary)}
+.hero-search span{font-size:11.5px;color:var(--muted-2)}
+.hero-mini-logo{position:absolute;inset-inline-end:18px;bottom:-22px;width:120px;height:120px;opacity:.13;pointer-events:none}
+.quick-card{display:flex;flex-direction:column;gap:9px;padding:13px;cursor:pointer;text-align:start}
+.quick-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(130,87,245,.25),rgba(57,169,255,.16));border:1px solid rgba(130,87,245,.25);color:#D9CEFF}
+.quick-icon svg{width:19px;height:19px}
+.quick-card h3{font-size:12px;font-weight:800}
+.quick-card p{font-size:10px;color:var(--muted);line-height:1.7}
+
+/* AI CARDS */
+.ai-card{padding:13px;display:flex;flex-direction:column;gap:10px;min-height:180px}
+.ai-card-top{display:flex;align-items:flex-start;gap:10px}
+.ai-logo-wrap{position:relative;width:46px;height:46px;flex-shrink:0;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--stroke);overflow:hidden}
+.ai-logo{width:28px;height:28px;object-fit:contain}
+.logo-fallback{display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;background:linear-gradient(135deg,rgba(130,87,245,.8),rgba(57,169,255,.7))}
+.ai-card h3{font-size:13px;font-weight:900;line-height:1.3}
+.ai-card .company{font-size:10px;color:var(--muted);margin-top:2px}
+.ai-card .desc{font-size:10.5px;color:var(--muted);line-height:1.85;flex:1}
+.ai-card-bottom{display:flex;align-items:center;gap:7px;margin-top:auto}
+.ai-card-bottom .fav-btn{margin-inline-start:auto;width:34px;height:34px;border-radius:11px}
+.fav-btn.active{color:#FF7B9C;border-color:rgba(255,92,122,.4);background:rgba(255,92,122,.12)}
+.fav-btn svg{fill:transparent;transition:fill .2s,transform .2s}
+.fav-btn.active svg{fill:currentColor;transform:scale(1.08)}
+
+/* PROMPT LAB */
+.prompt-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:12px;align-items:start}
+.prompt-form-card{padding:15px}
+.prompt-output-card{padding:15px;position:sticky;top:86px}
+.output-pre{min-height:240px;max-height:430px;overflow:auto;white-space:pre-wrap;word-break:break-word;direction:rtl;text-align:start;font-size:11px;line-height:2;color:#DDE2F5;background:rgba(4,7,18,.55);border:1px solid var(--stroke);border-radius:15px;padding:13px;font-family:var(--font)}
+body.light .output-pre{background:rgba(18,24,52,.94);color:#EDF0FF}
+.output-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.note-box{margin-top:10px;padding:10px 11px;border-radius:12px;background:rgba(57,169,255,.07);border:1px solid rgba(57,169,255,.18);font-size:10px;line-height:1.9;color:var(--muted)}
+.list-item{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:13px;background:var(--card);border:1px solid var(--stroke-soft)}
+.list-item-main{flex:1;min-width:0}
+.list-item strong{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list-item small{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list-item .icon-btn{width:30px;height:30px;border-radius:9px}
+.template-card{padding:13px;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-height:130px;text-align:start}
+.template-card .tpl-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(130,87,245,.14);border:1px solid rgba(130,87,245,.24);color:#CDBDFF;font-size:16px}
+.template-card h4{font-size:11.5px;font-weight:800;line-height:1.4}
+.template-card p{font-size:10px;color:var(--muted);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* CODE STUDIO */
+.code-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:11px}
+.code-toolbar .select{width:auto;min-width:120px;min-height:36px;padding-block:6px}
+.code-toolbar .spacer{flex:1}
+.editor-frame{border-radius:18px;overflow:hidden;border:1px solid var(--stroke);background:#080B15;box-shadow:var(--shadow)}
+.editor-topline{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+.traffic{width:9px;height:9px;border-radius:50%;background:#FF5F57}
+.traffic.y{background:#FFBD2E}.traffic.g{background:#28C840}
+.editor-filename{font-size:10px;color:#8B93AD;margin-inline-start:5px;direction:ltr}
+.editor-wrap{display:flex;direction:ltr;height:clamp(320px,52vh,500px);background:#080B15;position:relative;overflow:hidden}
+.line-numbers{width:44px;flex-shrink:0;padding:13px 7px 13px 0;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--editor-font-size);line-height:1.7;color:#434A63;user-select:none;overflow:hidden;border-inline-end:1px solid rgba(255,255,255,.06);white-space:pre}
+.editor-area{position:relative;flex:1;overflow:hidden}
+.highlight-layer,.code-editor{position:absolute;inset:0;width:100%;height:100%;padding:13px 15px;border:0;outline:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--editor-font-size);line-height:1.7;tab-size:2;white-space:pre;word-wrap:normal;direction:ltr;text-align:left;overflow:auto}
+.highlight-layer{margin:0;color:#DDE2F5;pointer-events:none;overflow:hidden;background:transparent}
+.highlight-layer code{font-family:inherit;font-size:inherit;line-height:inherit;background:none!important;text-shadow:none!important}
+.code-editor{resize:none;background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:#33E0FF}
+.code-editor::selection{background:rgba(130,87,245,.4);color:transparent}
+.code-status{display:flex;align-items:center;gap:11px;padding:6px 12px;font-size:9.5px;color:#7D839E;border-top:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.025);flex-wrap:wrap}
+.code-status .dot{width:6px;height:6px;border-radius:50%;background:#3BE8B0;box-shadow:0 0 8px #3BE8B0}
+.code-status .spacer{flex:1}
+.token.comment,.token.prolog,.token.doctype,.token.cdata{color:#6E7892}
+.token.punctuation{color:#9AA3BD}
+.token.property,.token.tag,.token.boolean,.token.number,.token.constant,.token.symbol,.token.deleted{color:#FFB86C}
+.token.selector,.token.attr-name,.token.string,.token.char,.token.builtin,.token.inserted{color:#A5E075}
+.token.operator,.token.entity,.token.url{color:#7FDBCA}
+.token.atrule,.token.attr-value,.token.keyword{color:#C792EA}
+.token.function,.token.class-name{color:#82AAFF}
+.sandbox-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.mini-code{display:flex;flex-direction:column;gap:5px}
+.mini-code label{font-size:9.5px;color:var(--muted);font-weight:700;direction:ltr;text-align:left}
+.mini-code textarea{min-height:120px;resize:vertical;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:1.65;padding:9px;border-radius:12px;border:1px solid var(--stroke);background:#080B15;color:#DDE2F5;outline:none}
+.preview-frame{width:100%;height:320px;border:0;border-radius:14px;background:#fff;margin-top:10px}
+
+/* BETA BANNER */
+.beta-banner{position:relative;overflow:hidden;border-radius:18px;padding:14px 16px;margin-bottom:14px;background:linear-gradient(135deg,rgba(255,200,87,.15),rgba(130,87,245,.12));border:1px solid rgba(255,200,87,.32);display:flex;align-items:center;gap:11px;animation:slideDown .5s var(--ease)}
+.beta-banner.leaving{animation:bannerOut .5s var(--ease) forwards}
+.beta-banner.prompt-beta{background:linear-gradient(135deg,rgba(57,169,255,.15),rgba(130,87,245,.12));border-color:rgba(57,169,255,.35)}
+.beta-banner.prompt-beta .beta-icon{background:rgba(57,169,255,.18);color:#7DD3FC}
+.beta-banner.prompt-beta .beta-text strong{color:#B6E9FF}
+.beta-banner.prompt-beta .beta-countdown{color:#7DD3FC}
+.beta-banner.prompt-beta .beta-progress{background:linear-gradient(90deg,#39A9FF,#8257F5)}
+.beta-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(255,200,87,.18);color:#FFC857;flex-shrink:0}
+.beta-icon svg{width:18px;height:18px}
+.beta-text{flex:1;min-width:0}
+.beta-text strong{display:block;font-size:12px;font-weight:900;color:#FFE6A3}
+.beta-text span{display:block;font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.7}
+.beta-countdown{font-size:11px;font-weight:800;color:#FFC857;min-width:20px;text-align:center}
+.beta-progress{position:absolute;bottom:0;inset-inline-start:0;height:2px;background:linear-gradient(90deg,#FFC857,#FF8A00);animation:betaProgress 9s linear forwards}
+
+/* NO-CODE */
+.mode-selector{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.mode-card{padding:16px;border-radius:18px;border:1px solid var(--stroke);background:var(--card);cursor:pointer;text-align:center;transition:all .25s var(--ease);display:flex;flex-direction:column;align-items:center;gap:8px}
+.mode-card:hover{border-color:rgba(130,87,245,.4);background:var(--card-hover)}
+.mode-card.active{border-color:rgba(130,87,245,.6);background:linear-gradient(135deg,rgba(130,87,245,.18),rgba(57,169,255,.10));box-shadow:0 0 28px rgba(130,87,245,.18)}
+.mode-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(130,87,245,.3),rgba(57,169,255,.2));border:1px solid rgba(130,87,245,.3);color:#fff}
+.mode-icon svg{width:24px;height:24px}
+.mode-card h4{font-size:13px;font-weight:900}
+.mode-card p{font-size:10px;color:var(--muted);line-height:1.7}
+.builder-layout{display:grid;grid-template-columns:200px 1fr 260px;gap:11px;align-items:start}
+.panel{padding:13px;border-radius:18px;background:var(--card);border:1px solid var(--stroke);backdrop-filter:blur(20px)}
+.panel-title{font-size:11px;font-weight:900;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.page-item{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:10px;cursor:pointer;margin-bottom:5px;font-size:11px;transition:all .2s}
+.page-item:hover{background:rgba(255,255,255,.06)}
+.page-item.active{background:linear-gradient(135deg,rgba(130,87,245,.25),rgba(57,169,255,.15));color:#fff;border:1px solid rgba(130,87,245,.3)}
+.page-item .pg-icon{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(255,255,255,.06);flex-shrink:0;font-size:10px}
+.page-item .pg-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.page-item .pg-del{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;color:var(--muted);opacity:0;transition:all .2s}
+.page-item:hover .pg-del{opacity:1}
+.element-palette{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pal-btn{padding:10px 6px;border-radius:11px;border:1px solid var(--stroke);background:rgba(255,255,255,.035);font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:5px;transition:all .2s;color:var(--text)}
+.pal-btn:hover{border-color:rgba(130,87,245,.4);background:rgba(130,87,245,.1);transform:translateY(-1px)}
+.pal-btn svg{width:16px;height:16px;color:var(--secondary)}
+.canvas-area{min-height:400px;padding:15px;border-radius:18px;background:rgba(255,255,255,.02);border:2px dashed rgba(255,255,255,.1)}
+.canvas-page{background:rgba(7,10,20,.6);border-radius:14px;padding:15px;min-height:340px;display:flex;flex-direction:column;gap:9px}
+body.light .canvas-page{background:rgba(255,255,255,.7)}
+.canvas-el{position:relative;padding:10px;border-radius:10px;border:1px solid transparent;transition:all .2s;cursor:pointer;background:rgba(255,255,255,.04)}
+.canvas-el:hover{border-color:rgba(130,87,245,.4);background:rgba(130,87,245,.08)}
+.canvas-el.selected{border-color:var(--secondary);background:rgba(57,169,255,.1);box-shadow:0 0 0 2px rgba(57,169,255,.15)}
+.el-actions{position:absolute;top:4px;left:4px;display:flex;gap:3px;opacity:0;transition:opacity .2s}
+.canvas-el:hover .el-actions,.canvas-el.selected .el-actions{opacity:1}
+.el-actions button{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:rgba(0,0,0,.5);color:#fff;font-size:10px}
+.prop-field{margin-bottom:9px}
+.prop-field label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.prop-field input,.prop-field select,.prop-field textarea{width:100%;padding:7px 10px;border-radius:9px;border:1px solid var(--stroke);background:rgba(255,255,255,.045);color:var(--text);font-size:11px;outline:none}
+body.light .prop-field input,body.light .prop-field select,body.light .prop-field textarea{background:rgba(255,255,255,.7)}
+.props-empty{text-align:center;padding:24px 10px;color:var(--muted);font-size:11px;line-height:1.9}
+.builder-top-actions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.builder-preview-frame{width:100%;height:400px;border:0;border-radius:14px;background:#fff;margin-top:10px;display:none}
+.builder-preview-frame.show{display:block}
+
+/* MORE / SETTINGS */
+.more-card{display:flex;align-items:center;gap:11px;padding:14px;cursor:pointer;text-align:start}
+.more-icon{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(130,87,245,.22),rgba(57,169,255,.13));border:1px solid rgba(130,87,245,.22);color:#D9CEFF;flex-shrink:0}
+.more-icon svg{width:19px;height:19px}
+.more-card strong{display:block;font-size:12px}
+.more-card small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+.settings-stack{display:flex;flex-direction:column;gap:11px}
+.settings-card{padding:15px}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--stroke-soft)}
+.settings-row:last-child{border-bottom:0}
+.settings-row strong{font-size:11.5px;display:block}
+.settings-row small{font-size:10px;color:var(--muted);display:block;margin-top:2px;line-height:1.6}
+.segmented{display:flex;gap:3px;padding:3px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--stroke)}
+.segmented button{padding:5px 10px;border-radius:8px;font-size:10px;font-weight:700;color:var(--muted)}
+.segmented button.active{color:#fff;background:linear-gradient(135deg,var(--primary),var(--secondary))}
+.switch{width:44px;height:25px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid var(--stroke);position:relative;transition:background .25s;flex-shrink:0}
+.switch::after{content:'';position:absolute;width:17px;height:17px;border-radius:50%;background:#fff;top:3px;inset-inline-start:3px;transition:transform .28s var(--ease)}
+.switch.on{background:linear-gradient(135deg,var(--primary),var(--secondary));border-color:transparent}
+.switch.on::after{transform:translateX(-19px)}
+html[dir="ltr"] .switch.on::after{transform:translateX(19px)}
+.range{width:120px;accent-color:var(--primary)}
+.about-hero{text-align:center;padding:26px 16px}
+.about-logo{width:92px;height:92px;margin:0 auto 12px;filter:drop-shadow(0 0 24px rgba(130,87,245,.4))}
+.about-hero h2{font-size:21px;font-weight:900;letter-spacing:.12em}
+.about-hero .fa-name{font-size:13px;color:var(--muted);margin-top:4px}
+.about-hero p{font-size:11.5px;line-height:2;color:var(--muted);max-width:520px;margin:11px auto 0}
+.creator-card{display:flex;align-items:center;gap:13px;padding:17px;margin-top:13px}
+.creator-avatar{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:18px;font-weight:900;background:linear-gradient(135deg,var(--primary),var(--secondary));box-shadow:0 8px 26px rgba(130,87,245,.32);flex-shrink:0}
+.creator-card strong{font-size:13px;display:block}
+.creator-card small{font-size:10px;color:var(--muted);display:block;margin-top:3px}
+.contact-card{display:flex;align-items:center;gap:11px;padding:15px;flex-wrap:wrap;margin-bottom:10px}
+.contact-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--stroke);flex-shrink:0}
+.contact-icon svg{width:22px;height:22px;color:var(--secondary)}
+.contact-body{flex:1;min-width:140px}
+.contact-body strong{display:block;font-size:11.5px}
+.contact-body span{display:block;font-size:11px;color:var(--muted);direction:ltr;text-align:left;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contact-actions{display:flex;gap:5px;flex-wrap:wrap}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;z-index:120;left:50%;bottom:calc(9px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(620px,calc(100% - 16px));display:grid;grid-template-columns:repeat(6,1fr);padding:6px;border-radius:24px;background:rgba(15,19,38,.78);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:0 20px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+body.light .bottom-nav{background:rgba(255,255,255,.82);border-color:rgba(20,30,70,.12)}
+.nav-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;border-radius:17px;color:var(--muted-2);transition:color .25s,transform .25s var(--ease);min-width:0;-webkit-tap-highlight-color:transparent}
+.nav-item::before{content:'';position:absolute;inset:3px 5px;border-radius:14px;background:linear-gradient(135deg,rgba(130,87,245,.30),rgba(57,169,255,.16));opacity:0;transform:scale(.88);transition:opacity .28s,transform .28s var(--ease)}
+.nav-item::after{content:'';position:absolute;top:0;width:14px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--cyan));opacity:0;transform:scaleX(.3);transition:opacity .25s,transform .3s var(--ease);box-shadow:0 0 12px rgba(57,169,255,.6)}
+.nav-item.active{color:#fff}
+body.light .nav-item.active{color:#1A1140}
+.nav-item.active::before{opacity:1;transform:scale(1)}
+.nav-item.active::after{opacity:1;transform:scaleX(1)}
+.nav-icon{width:19px;height:19px;position:relative;z-index:1;transition:transform .3s var(--ease),filter .3s}
+.nav-item.active .nav-icon{transform:translateY(-1px) scale(1.1);filter:drop-shadow(0 0 8px rgba(57,169,255,.55))}
+.nav-label{font-size:8.5px;font-weight:700;position:relative;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.nav-item.nocode .nav-icon{color:#FFC857}
+.nav-item.nocode.active .nav-icon{color:#FFE6A3;filter:drop-shadow(0 0 8px rgba(255,200,87,.7))}
+
+/* OVERLAYS */
+.overlay{position:fixed;inset:0;z-index:300;background:rgba(4,7,16,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:max(14px,env(safe-area-inset-top)) 14px 14px;display:flex;align-items:flex-start;justify-content:center;animation:fadeIn .25s var(--ease)}
+.search-panel{width:min(720px,100%);max-height:min(82vh,720px);display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:rgba(15,19,38,.94);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 90px rgba(0,0,0,.6);animation:modalIn .35s var(--ease)}
+body.light .search-panel{background:rgba(255,255,255,.96)}
+.search-bar{display:flex;align-items:center;gap:9px;padding:12px 13px;border-bottom:1px solid var(--stroke-soft)}
+.search-bar svg{width:18px;height:18px;color:var(--secondary)}
+.search-bar input{flex:1;background:transparent;border:0;outline:0;font-size:13.5px;color:var(--text);min-width:0}
+.search-results{overflow:auto;padding:8px;display:flex;flex-direction:column;gap:3px}
+.search-result{display:flex;align-items:center;gap:9px;padding:9px;border-radius:11px;cursor:pointer;transition:background .2s;text-align:start}
+.search-result:hover{background:rgba(255,255,255,.06)}
+.search-result .sr-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);flex-shrink:0;font-size:14px}
+.search-result strong{display:block;font-size:11px}
+.search-result small{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-result .sr-type{margin-inline-start:auto;font-size:8.5px;color:var(--muted-2);background:rgba(255,255,255,.05);padding:2px 7px;border-radius:99px;white-space:nowrap}
+.search-empty{padding:30px 14px;text-align:center;color:var(--muted);font-size:11.5px}
+
+/* TOAST */
+.toast-container{position:fixed;z-index:500;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px;width:min(360px,calc(100% - 24px));pointer-events:none}
+.toast{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:14px;background:rgba(17,21,42,.94);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(20px);box-shadow:0 14px 44px rgba(0,0,0,.45);animation:toastIn .4s var(--ease);pointer-events:auto;overflow:hidden;position:relative}
+body.light .toast{background:rgba(255,255,255,.96);border-color:rgba(20,30,70,.12)}
+.toast.out{animation:toastOut .35s var(--ease) forwards}
+.toast-icon{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;flex-shrink:0;background:rgba(59,232,176,.14);color:var(--success)}
+.toast.error .toast-icon{background:rgba(255,92,122,.14);color:var(--danger)}
+.toast.info .toast-icon{background:rgba(57,169,255,.14);color:var(--secondary)}
+.toast.warning .toast-icon{background:rgba(255,200,87,.14);color:var(--warning)}
+.toast-icon svg{width:15px;height:15px}
+.toast-msg{font-size:10.5px;font-weight:600;line-height:1.7;flex:1}
+.toast-progress{position:absolute;bottom:0;inset-inline-start:0;height:2px;background:linear-gradient(90deg,var(--primary),var(--cyan));animation:toastProgress 3s linear forwards}
+.modal-backdrop{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:18px;background:rgba(4,7,16,.7);backdrop-filter:blur(14px);animation:fadeIn .2s}
+.modal-card{width:min(420px,100%);padding:20px;border-radius:22px;background:rgba(17,21,42,.97);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 90px rgba(0,0,0,.6);animation:modalIn .3s var(--ease)}
+body.light .modal-card{background:rgba(255,255,255,.98)}
+.modal-card h3{font-size:14px;font-weight:900;margin-bottom:6px}
+.modal-card p{font-size:11px;color:var(--muted);line-height:1.9}
+.modal-actions{display:flex;gap:7px;justify-content:flex-end;margin-top:15px}
+
+/* MYKET PAGE */
+#page-myket .page-inner{display:flex;flex-direction:column;gap:14px}
+.myket-hero{position:relative;overflow:hidden;border-radius:var(--radius-lg);padding:clamp(28px,5vw,44px) clamp(16px,4vw,32px);text-align:center;background:radial-gradient(600px 340px at 100% 0%,rgba(0,176,255,.22),transparent 65%),radial-gradient(500px 320px at 0% 100%,rgba(0,145,234,.24),transparent 65%),linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.035));border:1px solid rgba(0,176,255,.20);box-shadow:0 30px 80px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);isolation:isolate}
+.myket-hero::before{content:'';position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(0,176,255,.20),transparent 40%,rgba(0,229,255,.15),transparent 70%);animation:heroSpin 22s linear infinite;z-index:0;pointer-events:none}
+.myket-hero-title{font-size:clamp(22px,5.6vw,34px);font-weight:900;letter-spacing:.04em;position:relative;z-index:1;margin-top:6px}
+.myket-grad{background:linear-gradient(120deg,#fff 6%,#B6E9FF 32%,#00B0FF 62%,#00E5FF 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.myket-hero-sub{font-size:clamp(11.5px,3.2vw,13px);color:var(--muted);margin-top:10px;line-height:1.9;max-width:520px;margin-inline:auto;position:relative;z-index:1}
+.myket-alive{position:relative;width:180px;height:180px;margin:0 auto 22px;display:grid;place-items:center;isolation:isolate;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:1}
+.myket-halo{position:absolute;inset:-26px;border-radius:50%;background:conic-gradient(from 0deg,rgba(0,145,234,.95),rgba(0,180,255,.55),rgba(51,224,255,.85),rgba(0,145,234,.95));filter:blur(32px);opacity:.72;animation:myketHaloSpin 9s linear infinite,myketHaloBreath 3.2s ease-in-out infinite;z-index:0}
+.myket-rings{position:absolute;inset:0;z-index:1;pointer-events:none}
+.myket-rings span{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(0,176,255,.55);animation:myketRingPulse 3s cubic-bezier(.22,.8,.28,1) infinite;opacity:0}
+.myket-rings span:nth-child(1){animation-delay:0s}
+.myket-rings span:nth-child(2){animation-delay:1s}
+.myket-rings span:nth-child(3){animation-delay:2s}
+.myket-orbit{position:absolute;inset:-6px;z-index:2;animation:myketOrbitSpin 7s linear infinite;pointer-events:none}
+.myket-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#B6E9FF,#00B0FF 60%,#0091EA);box-shadow:0 0 12px #00B0FF,0 0 26px rgba(0,176,255,.55);animation:myketDotPulse 1.6s ease-in-out infinite}
+.myket-dot:nth-child(1){top:0;left:50%;transform:translate(-50%,-50%);animation-delay:0s}
+.myket-dot:nth-child(2){top:50%;right:0;transform:translate(50%,-50%);animation-delay:.4s}
+.myket-dot:nth-child(3){bottom:0;left:50%;transform:translate(-50%,50%);animation-delay:.8s}
+.myket-dot:nth-child(4){top:50%;left:0;transform:translate(-50%,-50%);animation-delay:1.2s}
+.myket-core{position:relative;width:116px;height:116px;border-radius:32px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(0,145,234,.10));border:1px solid rgba(0,176,255,.38);box-shadow:0 0 34px rgba(0,145,234,.45),0 0 80px rgba(0,176,255,.22),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -8px 20px rgba(0,0,0,.18);overflow:hidden;z-index:3;animation:myketCoreBreath 3.2s ease-in-out infinite;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.myket-core-img{width:80px;height:80px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(0,176,255,.85));animation:myketImgPulse 3.2s ease-in-out infinite;z-index:2;transition:transform .35s var(--ease),filter .35s var(--ease)}
+.myket-shimmer{position:absolute;top:0;left:-120%;width:120%;height:100%;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 48%,rgba(180,240,255,.35) 52%,transparent 70%);animation:myketShimmer 3.8s ease-in-out infinite;pointer-events:none;z-index:4;mix-blend-mode:screen}
+.myket-spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#B6E9FF;box-shadow:0 0 10px #00B0FF,0 0 20px rgba(0,176,255,.6);opacity:0;pointer-events:none;z-index:5}
+.myket-spark.s1{top:14%;left:22%;animation:myketSpark 2.4s ease-in-out infinite .2s}
+.myket-spark.s2{top:76%;left:18%;animation:myketSpark 2.4s ease-in-out infinite 1.1s}
+.myket-spark.s3{top:22%;right:16%;animation:myketSpark 2.4s ease-in-out infinite .7s}
+.myket-spark.s4{top:68%;right:22%;animation:myketSpark 2.4s ease-in-out infinite 1.6s}
+.myket-live-status{position:absolute;bottom:-8px;inset-inline-start:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:rgba(9,11,22,.85);backdrop-filter:blur(14px);border:1px solid rgba(0,176,255,.38);font-size:10px;font-weight:800;letter-spacing:.16em;color:#7DD3FC;z-index:6;white-space:nowrap;animation:myketLiveFade 3s ease-in-out infinite}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#00E5FF;box-shadow:0 0 10px #00E5FF;animation:myketLiveDot 1.2s ease-in-out infinite}
+.myket-alive:hover .myket-core{transform:scale(1.10);box-shadow:0 0 50px rgba(0,145,234,.7),0 0 110px rgba(0,176,255,.4),inset 0 1px 0 rgba(255,255,255,.25);animation-play-state:paused}
+.myket-alive:hover .myket-core-img{transform:scale(1.12) rotate(-3deg);filter:drop-shadow(0 0 24px rgba(0,176,255,1)) drop-shadow(0 0 44px rgba(51,224,255,.6));animation-play-state:paused}
+.myket-alive:hover .myket-halo{opacity:1;filter:blur(40px);animation-duration:4s,1.6s}
+.myket-alive:active .myket-core{transform:scale(.96)}
+.publish-badge{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:7px 14px;border-radius:99px;background:linear-gradient(135deg,rgba(0,145,234,.35),rgba(0,176,255,.20));border:1px solid rgba(0,200,255,.45);font-size:11px;font-weight:800;color:#E6F9FF;position:relative;overflow:hidden;animation:myketBadgeFloat 4s ease-in-out infinite;box-shadow:0 8px 24px rgba(0,145,234,.30);z-index:1}
+.publish-badge::before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.30) 50%,transparent 70%);transform:translateX(-100%);animation:badgeShimmer 3s ease-in-out infinite;pointer-events:none}
+.publish-badge img{width:16px;height:16px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(0,176,255,.7));position:relative;z-index:1}
+.publish-badge span{position:relative;z-index:1}
+.thanks-card{padding:clamp(20px,4.5vw,30px)}
+.thanks-card .lead{font-size:clamp(12.5px,3.4vw,14px);font-weight:700;color:#B6E9FF;line-height:2.1;margin-bottom:16px;padding-bottom:14px;border-bottom:1px dashed rgba(0,176,255,.22)}
+.thanks-card p{font-size:clamp(11.5px,3.2vw,12.5px);line-height:2.3;color:var(--muted);margin-bottom:13px}
+.thanks-card p strong{color:#DDE2F5;font-weight:800}
+.thanks-card p .hl{color:#B6E9FF;font-weight:700}
+.thanks-signature{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(0,176,255,.22);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.thanks-signature strong{display:block;font-size:12.5px;color:#fff;margin-bottom:2px}
+.thanks-signature small{font-size:11px;color:var(--muted)}
+.thanks-signature .sig-logo{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(0,145,234,.20),rgba(0,176,255,.10));border:1px solid rgba(0,176,255,.30);box-shadow:0 0 22px rgba(0,145,234,.20)}
+.thanks-signature .sig-logo img{width:26px;height:26px;object-fit:contain}
+.quote-card{position:relative;padding:clamp(20px,4vw,28px);text-align:center;overflow:hidden}
+.quote-mark{font-size:52px;line-height:1;color:rgba(0,176,255,.35);font-family:Georgia,serif;font-weight:900;margin-bottom:2px}
+.quote-card blockquote{font-size:clamp(12.5px,3.4vw,14px);font-weight:800;color:#DDE2F5;line-height:2.1;max-width:600px;margin:0 auto;position:relative;z-index:1}
+.quote-card cite{display:block;margin-top:12px;font-style:normal;font-size:11px;color:var(--muted);letter-spacing:.04em;position:relative;z-index:1}
+.stats-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))}
+.stat-card{padding:16px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px}
+.stat-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(0,145,234,.22),rgba(0,176,255,.10));border:1px solid rgba(0,176,255,.28);color:#B6E9FF;box-shadow:0 0 20px rgba(0,145,234,.18)}
+.stat-icon svg{width:20px;height:20px}
+.stat-card strong{font-size:12px;font-weight:900;color:#fff}
+.stat-card small{font-size:10px;color:var(--muted);line-height:1.8}
+.cta-row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.myket-ripple{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(0,229,255,.85);pointer-events:none;z-index:7;animation:myketRipple .85s cubic-bezier(.22,.8,.28,1) forwards}
+
+/* KEYFRAMES */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes floatLogo{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+@keyframes blobFloat{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(18px,-26px,0) scale(1.12)}}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.96)}}
+@keyframes toastProgress{from{width:100%}to{width:0%}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bannerOut{to{opacity:0;transform:translateY(-10px);max-height:0;margin:0;padding:0;border-width:0}}
+@keyframes betaProgress{from{width:100%}to{width:0%}}
+@keyframes heroSpin{to{transform:rotate(360deg)}}
+@keyframes myketHaloSpin{to{transform:rotate(360deg)}}
+@keyframes myketHaloBreath{0%,100%{opacity:.55;transform:scale(.95)}50%{opacity:.92;transform:scale(1.06)}}
+@keyframes myketRingPulse{0%{transform:scale(.85);opacity:.9;border-color:rgba(0,176,255,.85);border-width:1.5px}70%{opacity:.25}100%{transform:scale(1.7);opacity:0;border-color:rgba(0,176,255,0);border-width:.5px}}
+@keyframes myketOrbitSpin{to{transform:rotate(360deg)}}
+@keyframes myketDotPulse{0%,100%{box-shadow:0 0 10px #00B0FF,0 0 22px rgba(0,176,255,.55)}50%{box-shadow:0 0 18px #00E5FF,0 0 38px rgba(0,229,255,.85)}}
+@keyframes myketCoreBreath{0%,100%{transform:scale(1);box-shadow:0 0 34px rgba(0,145,234,.45),0 0 80px rgba(0,176,255,.22),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -8px 20px rgba(0,0,0,.18)}50%{transform:scale(1.06);box-shadow:0 0 50px rgba(0,145,234,.75),0 0 110px rgba(0,176,255,.4),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -8px 20px rgba(0,0,0,.14)}}
+@keyframes myketShimmer{0%{left:-120%}55%{left:120%}100%{left:120%}}
+@keyframes myketSpark{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes myketLiveFade{0%,100%{opacity:.85}50%{opacity:1}}
+@keyframes myketRipple{0%{transform:scale(.7);opacity:1}100%{transform:scale(2.2);opacity:0}}
+
+body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+@media (max-width:900px){.myket-badge span:not(.myket-badge-dot){display:none}.myket-badge{padding:5px 9px}}
+@media (max-width:860px){.prompt-layout{grid-template-columns:1fr}.prompt-output-card{position:static}.sandbox-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.builder-layout{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .brand-text span{display:none}
+  .brand-text strong{font-size:11px}
+  .myket-badge{display:none}
+  .bottom-nav{border-radius:20px;padding:5px}
+  .nav-item{padding:5px 1px;gap:2px}
+  .nav-icon{width:17px;height:17px}
+  .nav-label{font-size:7px}
+  .hero{padding:16px;border-radius:22px}
+  .hero h1{font-size:20px}
+  .mode-selector{grid-template-columns:1fr}
+  .contact-actions{width:100%}
+  .contact-actions .btn{flex:1}
+  .myket-alive{width:155px;height:155px;margin-bottom:18px}
+  .myket-core{width:98px;height:98px;border-radius:26px}
+  .myket-core-img{width:68px;height:68px}
+  .myket-hero-title{font-size:22px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .cta-row .btn{flex:1;min-width:140px}
+  .thanks-signature{flex-direction:column;text-align:center}
+}
+@media (max-width:380px){
+  .myket-alive{width:140px;height:140px}
+  .myket-core{width:88px;height:88px}
+  .myket-core-img{width:60px;height:60px}
+  .stats-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <canvas id="splashParticles"></canvas>
+  <div class="splash-content">
+    <div class="splash-logo-wrap">
+      <div class="splash-logo-glow"></div>
+      <svg class="splash-logo" viewBox="0 0 120 120">
+        <defs><linearGradient id="splashGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8257F5"/><stop offset=".55" stop-color="#39A9FF"/><stop offset="1" stop-color="#33E0FF"/></linearGradient></defs>
+        <path d="M60 5 L105 30 L105 79 L60 115 L15 79 L15 30 Z" fill="rgba(130,87,245,.08)" stroke="url(#splashGrad)" stroke-width="4.5"/>
+        <path d="M60 17 L94 36 L94 73 L60 101 L26 73 L26 36 Z" fill="rgba(57,169,255,.06)" stroke="rgba(57,169,255,.32)" stroke-width="1.5"/>
+        <path d="M44 83 V37 H64 C76 37 82 43 82 52 C82 61 76 67 64 67 H55" fill="none" stroke="url(#splashGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="83" cy="29" r="4.5" fill="#33E0FF"/>
+      </svg>
+    </div>
+    <div class="splash-title">PROMPTINO</div>
+    <div class="splash-fa">پرامپتی نو</div>
+    <div class="splash-tagline">Your AI World, One Place.</div>
+    <div class="splash-progress"><i id="splashProgressBar"></i></div>
+    <div class="splash-percent" id="splashPercent">0%</div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <div class="ambient-bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <button class="icon-btn hidden" id="backBtn" aria-label="بازگشت">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      </button>
+      <div class="brand" id="headerBrand">
+        <div class="brand-logo-wrap">
+          <svg class="brand-logo" viewBox="0 0 120 120">
+            <defs><linearGradient id="headerGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8257F5"/><stop offset=".55" stop-color="#39A9FF"/><stop offset="1" stop-color="#33E0FF"/></linearGradient></defs>
+            <path d="M60 5 L105 30 L105 79 L60 115 L15 79 L15 30 Z" fill="rgba(130,87,245,.10)" stroke="url(#headerGrad)" stroke-width="4.5"/>
+            <path d="M44 83 V37 H64 C76 37 82 43 82 52 C82 61 76 67 64 67 H55" fill="none" stroke="url(#headerGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="83" cy="29" r="4.5" fill="#33E0FF"/>
+          </svg>
+        </div>
+        <div class="brand-text"><strong>PROMPTINO</strong><span>پرامپتی نو</span></div>
+      </div>
+      <div class="myket-badge" id="headerMyketBadge">
+        <span class="myket-badge-dot"></span>
+        <img src="https://myket.ir/core/images/logo/icon.svg" alt="Myket">
+        <span>مخصوص انتشار در مایکت</span>
+      </div>
+      <div class="header-title hidden" id="headerTitle">خانه</div>
+      <div class="header-spacer"></div>
+      <div class="header-actions">
+        <button class="icon-btn" id="searchOpenBtn" aria-label="جستجو">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+
+    <section class="page active" id="page-home">
+      <div class="page-inner">
+        <div class="hero">
+          <svg class="hero-mini-logo" viewBox="0 0 120 120"><path d="M60 5 L105 30 L105 79 L60 115 L15 79 L15 30 Z" fill="none" stroke="#39A9FF" stroke-width="4"/><path d="M44 83 V37 H64 C76 37 82 43 82 52 C82 61 76 67 64 67 H55" fill="none" stroke="#8257F5" stroke-width="8" stroke-linecap="round"/></svg>
+          <div class="hero-top">
+            <div>
+              <div class="hero-greeting" id="heroGreeting">سلام، خوش آمدی 👋</div>
+              <h1><span class="grad">دنیای هوش مصنوعی، در یک مکان</span></h1>
+            </div>
+            <span class="badge cyan">نسخه پرمیوم</span>
+          </div>
+          <p>به ابزارهای هوش مصنوعی، پرامپت‌ساز حرفه‌ای، محیط کدنویسی و سازنده بدون کد دسترسی داشته باش.</p>
+          <div class="hero-search" id="homeSearchTrigger" role="button" tabindex="0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span>جستجوی ابزار، زبان، پرامپت...</span>
+          </div>
+        </div>
+
+        <div class="section-head"><div><h2>دسترسی سریع</h2><p>مسیرهای اصلی PROMPTINO</p></div></div>
+        <div class="grid quick-grid">
+          <button class="glass-card quick-card stagger" style="--i:0" data-nav="prompt">
+            <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.5"/></svg></span>
+            <h3>پرامپت‌ساز</h3><p>ساخت پرامپت حرفه‌ای</p>
+          </button>
+          <button class="glass-card quick-card stagger" style="--i:1" data-nav="code">
+            <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></span>
+            <h3>کدنویسی</h3><p>ادیتور چندزبانه</p>
+          </button>
+          <button class="glass-card quick-card stagger" style="--i:2" data-nav="ai">
+            <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 9h.01M9 15h6"/></svg></span>
+            <h3>هوش مصنوعی</h3><p>دسترسی به ابزارهای AI</p>
+          </button>
+          <button class="glass-card quick-card stagger" style="--i:3" data-nav="nocode">
+            <span class="quick-icon" style="background:linear-gradient(135deg,rgba(255,200,87,.25),rgba(255,138,0,.15));border-color:rgba(255,200,87,.3);color:#FFE6A3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m12 2 3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/></svg></span>
+            <h3>بدون کد</h3><p>ساخت HTML بدون کدنویسی</p>
+          </button>
+        </div>
+
+        <div class="section-head"><div><h2>ابزارهای ویژه</h2><p>منتخبی از بهترین دستیارها</p></div><button class="link-btn" data-nav="ai">مشاهده همه</button></div>
+        <div class="grid feature-grid" id="featuredTools"></div>
+
+        <div class="section-head"><div><h2>ابزارهای مورد علاقه</h2><p>دسترسی سریع به ذخیره‌شده‌ها</p></div></div>
+        <div class="grid feature-grid" id="homeFavorites"></div>
+
+        <div class="section-head"><div><h2>فعالیت‌های اخیر</h2><p>آخرین کارهای تو</p></div><button class="link-btn" data-nav="history">مشاهده همه</button></div>
+        <div class="saved-list" id="homeRecent"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-ai">
+      <div class="page-inner">
+        <div class="section-head" style="margin-top:0"><div><h2>هوش مصنوعی</h2><p>دایرکتوری ابزارهای معتبر با لینک رسمی</p></div></div>
+        <div class="chips" id="aiFilters" style="margin-bottom:12px"></div>
+        <div class="grid ai-grid" id="aiGrid"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-prompt">
+      <div class="page-inner">
+        <!-- BETA BANNER — PROMPT LAB -->
+        <div id="promptBetaBanner" class="beta-banner prompt-beta">
+          <div class="beta-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+          </div>
+          <div class="beta-text">
+            <strong>🚀 نسخه بتا — پرامپت‌ساز</strong>
+            <span>این بخش در حال توسعه است. قالب‌ها و موتور پرامپت‌ساز به‌طور مستمر در حال بهبود هستند.</span>
+          </div>
+          <div class="beta-countdown" id="promptBetaCountdown">۹</div>
+          <div class="beta-progress"></div>
+        </div>
+
+        <div class="section-head" style="margin-top:0"><div><h2>پرامپت‌ساز</h2><p>۶۳ پرامپت آماده + ساخت سفارشی</p></div><span class="badge primary">۶۳ قالب</span></div>
+        <div class="chips" style="margin-bottom:14px">
+          <button class="chip active" data-ptab="templates">📚 پرامپت‌های آماده</button>
+          <button class="chip" data-ptab="custom">✨ ساخت سفارشی</button>
+          <button class="chip" data-ptab="saved">⭐ ذخیره‌شده</button>
+        </div>
+        <div id="ptab-templates">
+          <div class="chips" id="promptCats" style="margin-bottom:12px"></div>
+          <div class="grid" id="templateGrid" style="grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))"></div>
+        </div>
+        <div id="ptab-custom" class="hidden">
+          <div class="prompt-layout">
+            <div class="glass-card prompt-form-card">
+              <div class="form-grid">
+                <div class="field full"><label>نوع پرامپت</label>
+                  <select class="select" id="pCategory">
+                    <option value="image">تولید تصویر</option>
+                    <option value="video">تولید ویدیو</option>
+                    <option value="web">توسعه وب</option>
+                    <option value="app">اپلیکیشن موبایل</option>
+                    <option value="htmlcss">HTML و CSS</option>
+                    <option value="js">JavaScript</option>
+                    <option value="python">Python</option>
+                    <option value="edu">محتوای آموزشی</option>
+                    <option value="write">نویسندگی</option>
+                    <option value="marketing">بازاریابی</option>
+                    <option value="design">طراحی گرافیک</option>
+                    <option value="assistant">دستیار هوش مصنوعی</option>
+                  </select>
+                </div>
+                <div class="field"><label>نام پروژه</label><input class="input" id="pName" placeholder="نام پروژه"></div>
+                <div class="field"><label>پلتفرم هدف</label><input class="input" id="pPlatform" placeholder="Web / Android / iOS"></div>
+                <div class="field full"><label>توضیحات</label><textarea class="textarea" id="pDesc" placeholder="چه چیزی می‌خواهی بسازی؟"></textarea></div>
+                <div class="field"><label>سبک</label><input class="input" id="pStyle" placeholder="مینیمال، سایبرپانک..."></div>
+                <div class="field"><label>زبان خروجی</label><select class="select" id="pLang"><option value="fa">فارسی</option><option value="en">English</option></select></div>
+                <div class="field full"><label>ویژگی‌ها</label><textarea class="textarea" id="pFeatures" placeholder="ریسپانسیو، دارک مود..."></textarea></div>
+                <div class="field full"><label>فرمت خروجی</label><input class="input" id="pFormat" placeholder="Markdown / JSON / کد کامل"></div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
+                <button class="btn btn-primary btn-sm" id="generatePromptBtn">✨ تولید</button>
+                <button class="btn btn-ghost btn-sm" id="clearPromptFormBtn">پاک کردن</button>
+              </div>
+            </div>
+            <div class="glass-card prompt-output-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <span style="font-size:11px;font-weight:900;color:var(--muted)">خروجی</span>
+                <span class="badge primary">محلی</span>
+              </div>
+              <div class="output-pre" id="promptOutput">هنوز پرامپتی تولید نشده.</div>
+              <div class="output-actions">
+                <button class="btn btn-ghost btn-sm" id="copyPromptBtn">📋 کپی</button>
+                <button class="btn btn-ghost btn-sm" id="savePromptBtn">⭐ ذخیره</button>
+                <button class="btn btn-ghost btn-sm" id="downloadPromptBtn">⬇️ TXT</button>
+              </div>
+              <div class="note-box">ℹ️ این خروجی با موتور قالب محلی ساخته می‌شود.</div>
+            </div>
+          </div>
+        </div>
+        <div id="ptab-saved" class="hidden">
+          <div class="saved-list" id="savedPromptsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-code">
+      <div class="page-inner">
+        <div class="section-head" style="margin-top:0"><div><h2>کدنویسی</h2><p>ادیتور چندزبانه با هایلایت</p></div></div>
+        <div class="glass-card code-toolbar">
+          <select class="select" id="codeLang">
+            <option value="html">HTML</option><option value="css">CSS</option><option value="javascript">JavaScript</option>
+            <option value="typescript">TypeScript</option><option value="python">Python</option><option value="java">Java</option>
+            <option value="c">C</option><option value="cpp">C++</option><option value="csharp">C#</option>
+            <option value="php">PHP</option><option value="ruby">Ruby</option><option value="go">Go</option>
+            <option value="rust">Rust</option><option value="swift">Swift</option><option value="kotlin">Kotlin</option>
+            <option value="dart">Dart</option><option value="sql">SQL</option><option value="json">JSON</option>
+            <option value="xml">XML</option><option value="yaml">YAML</option><option value="bash">Bash</option>
+            <option value="markdown">Markdown</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" id="loadTemplateBtn">📦 قالب</button>
+          <span class="spacer"></span>
+          <input class="range" type="range" min="10" max="20" value="13" id="fontSizeRange" style="width:70px">
+          <button class="btn btn-ghost btn-sm" id="copyCodeBtn">📋</button>
+          <button class="btn btn-ghost btn-sm" id="downloadCodeBtn">⬇️</button>
+          <button class="btn btn-ghost btn-sm" id="clearCodeBtn">🗑️</button>
+          <button class="btn btn-primary btn-sm" id="runCodeBtn">▶ اجرا</button>
+        </div>
+        <div class="editor-frame">
+          <div class="editor-topline">
+            <span class="traffic"></span><span class="traffic y"></span><span class="traffic g"></span>
+            <span class="editor-filename" id="editorFilename">untitled.html</span>
+          </div>
+          <div class="editor-wrap">
+            <div class="line-numbers" id="lineNumbers">1</div>
+            <div class="editor-area">
+              <pre class="highlight-layer"><code id="highlightLayer" class="language-html"></code></pre>
+              <textarea class="code-editor" id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+            </div>
+          </div>
+          <div class="code-status">
+            <span class="dot"></span><span id="statusLang">HTML</span>
+            <span class="spacer"></span>
+            <span id="statusLines">0 خط</span>
+          </div>
+        </div>
+        <div class="section-head"><div><h2>پیش‌نمایش HTML/CSS/JS</h2><p>اجرای امن در iframe سندباکس</p></div></div>
+        <div class="glass-card card-pad">
+          <div class="sandbox-grid">
+            <div class="mini-code"><label>HTML</label><textarea id="sbHtml">&lt;div class="box"&gt;سلام PROMPTINO 👋&lt;/div&gt;</textarea></div>
+            <div class="mini-code"><label>CSS</label><textarea id="sbCss">body{font-family:sans-serif;background:#0a0e1a;color:#fff;display:grid;place-items:center;height:100vh;margin:0}.box{padding:24px 32px;border-radius:16px;background:linear-gradient(135deg,#8257F5,#39A9FF);font-weight:800;font-size:20px;box-shadow:0 20px 60px rgba(130,87,245,.4)}</textarea></div>
+            <div class="mini-code"><label>JS</label><textarea id="sbJs">console.log('PROMPTINO ready');</textarea></div>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:9px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" id="runSandboxBtn">▶ اجرای پیش‌نمایش</button>
+            <button class="btn btn-ghost btn-sm" id="closePreviewBtn" style="display:none">بستن</button>
+          </div>
+          <iframe class="preview-frame" id="sandboxFrame" sandbox="allow-scripts" style="display:none"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-nocode">
+      <div class="page-inner">
+        <div id="betaBanner" class="beta-banner">
+          <div class="beta-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+          <div class="beta-text"><strong>🚧 نسخه بتا</strong><span>این بخش در حال توسعه است.</span></div>
+          <div class="beta-countdown" id="betaCountdown">۹</div>
+          <div class="beta-progress"></div>
+        </div>
+        <div class="section-head" style="margin-top:0"><div><h2>ساخت بدون کد</h2><p>HTML بساز، دکمه لینک کن، نوار بساز</p></div><span class="badge warning">BETA</span></div>
+        <div class="mode-selector">
+          <button class="mode-card active" data-mode="website">
+            <div class="mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
+            <h4>سایت بساز</h4><p>صفحات وب، لندینگ، پروفایل</p>
+          </button>
+          <button class="mode-card" data-mode="app">
+            <div class="mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+            <h4>برنامه / بازی</h4><p>اپ موبایلی، منو، بازی</p>
+          </button>
+        </div>
+        <div class="builder-top-actions">
+          <button class="btn btn-ghost btn-sm" id="bPreviewBtn">👁 پیش‌نمایش</button>
+          <button class="btn btn-ghost btn-sm" id="bExportBtn">⬇️ خروجی</button>
+          <button class="btn btn-ghost btn-sm" id="bResetBtn">🗑️ پاک کردن</button>
+          <button class="btn btn-primary btn-sm" id="bAddPageBtn" style="margin-inline-start:auto">➕ صفحه</button>
+        </div>
+        <div class="builder-layout">
+          <div class="panel">
+            <div class="panel-title"><span>📄 صفحات</span><span class="badge" id="bPagesCount">1</span></div>
+            <div id="bPagesList"></div>
+          </div>
+          <div>
+            <div class="panel" style="padding:11px;margin-bottom:11px">
+              <div class="panel-title" style="margin-bottom:8px"><span>🧩 افزودن</span></div>
+              <div class="element-palette" id="elementPalette">
+                <button class="pal-btn" data-add="heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>تیتر</button>
+                <button class="pal-btn" data-add="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h12M4 18h16"/></svg>متن</button>
+                <button class="pal-btn" data-add="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="8" width="18" height="8" rx="3"/><path d="M8 12h8"/></svg>دکمه</button>
+                <button class="pal-btn" data-add="image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>تصویر</button>
+                <button class="pal-btn" data-add="navbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="5" rx="2"/></svg>نوار</button>
+                <button class="pal-btn" data-add="divider"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18"/></svg>جداکننده</button>
+              </div>
+            </div>
+            <div class="canvas-area" id="canvasArea">
+              <div class="canvas-page" id="canvasPage"></div>
+            </div>
+            <div class="glass-card" style="margin-top:11px;padding:11px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <strong style="font-size:11px;color:var(--muted)">📱 نمایش:</strong>
+              <div class="segmented" id="bViewportSeg">
+                <button class="active" data-vp="mobile">موبایل</button>
+                <button data-vp="tablet">تبلت</button>
+                <button data-vp="desktop">دسکتاپ</button>
+              </div>
+            </div>
+            <iframe class="builder-preview-frame" id="builderPreviewFrame" sandbox="allow-scripts allow-same-origin"></iframe>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><span>⚙️ تنظیمات</span></div>
+            <div id="propsPanel"><div class="props-empty">یک عنصر را انتخاب کن.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-more">
+      <div class="page-inner">
+        <div class="section-head" style="margin-top:0"><div><h2>بیشتر</h2><p>تنظیمات و اطلاعات</p></div></div>
+        <div class="grid more-grid">
+          <button class="glass-card more-card stagger" style="--i:0" data-nav="settings">
+            <span class="more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+            <strong>تنظیمات</strong><small>ظاهر، زبان، انیمیشن</small>
+          </button>
+          <button class="glass-card more-card stagger" style="--i:1" data-nav="about">
+            <span class="more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></span>
+            <strong>درباره PROMPTINO</strong><small>سازنده و معرفی</small>
+          </button>
+          <button class="glass-card more-card stagger" style="--i:2" data-nav="contact">
+            <span class="more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <strong>ارتباط با ما</strong><small>ایمیل و ایتا</small>
+          </button>
+          <button class="glass-card more-card stagger" style="--i:3" data-nav="favorites">
+            <span class="more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+            <strong>علاقه‌مندی‌ها</strong><small>ذخیره‌شده‌ها</small>
+          </button>
+          <button class="glass-card more-card stagger" style="--i:4" data-nav="history">
+            <span class="more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-6.4 2.6L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span>
+            <strong>تاریخچه</strong><small>فعالیت‌های اخیر</small>
+          </button>
+          <button class="glass-card more-card stagger" style="--i:5" data-nav="privacy">
+            <span class="more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <strong>حریم خصوصی</strong><small>اطلاعات شما</small>
+          </button>
+          <button class="glass-card more-card stagger" style="--i:6" data-nav="myket">
+            <span class="more-icon" style="background:linear-gradient(135deg,rgba(0,145,234,.45),rgba(0,176,255,.25));border-color:rgba(0,200,255,.55);box-shadow:0 0 20px rgba(0,145,234,.35)">
+              <img src="https://myket.ir/core/images/logo/icon.svg" alt="Myket" style="width:22px;height:22px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(0,229,255,.85))">
+            </span>
+            <strong>انتشار در مایکت</strong><small>تقدیر و تشکر</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="page-inner">
+        <div class="section-head" style="margin-top:0"><div><h2>تنظیمات</h2><p>شخصی‌سازی</p></div></div>
+        <div class="settings-stack">
+          <div class="glass-card settings-card">
+            <div class="settings-row"><div><strong>حالت نمایش</strong><small>تیره یا روشن</small></div>
+              <div class="segmented" id="themeSeg"><button data-theme="dark" class="active">تیره</button><button data-theme="light">روشن</button></div>
+            </div>
+            <div class="settings-row"><div><strong>انیمیشن‌ها</strong><small>کاهش حرکت</small></div>
+              <button class="switch on" id="animSwitch"></button>
+            </div>
+            <div class="settings-row"><div><strong>اندازه فونت ادیتور</strong><small>۱۰ تا ۲۰</small></div>
+              <input class="range" type="range" min="10" max="20" value="13" id="fontSizeSetting">
+            </div>
+          </div>
+          <div class="glass-card settings-card">
+            <div class="settings-row"><div><strong>پاک کردن تاریخچه</strong><small>همه فعالیت‌ها</small></div>
+              <button class="btn btn-danger btn-sm" data-clear="history">پاک کن</button></div>
+            <div class="settings-row"><div><strong>پاک کردن علاقه‌مندی‌ها</strong><small>همه ذخیره‌ها</small></div>
+              <button class="btn btn-danger btn-sm" data-clear="favorites">پاک کن</button></div>
+            <div class="settings-row"><div><strong>بازنشانی کامل</strong><small>همه تنظیمات</small></div>
+              <button class="btn btn-danger btn-sm" data-clear="all">ریست</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-about">
+      <div class="page-inner">
+        <div class="glass-card about-hero">
+          <svg class="about-logo" viewBox="0 0 120 120"><defs><linearGradient id="aboutGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8257F5"/><stop offset=".55" stop-color="#39A9FF"/><stop offset="1" stop-color="#33E0FF"/></linearGradient></defs><path d="M60 5 L105 30 L105 79 L60 115 L15 79 L15 30 Z" fill="rgba(130,87,245,.10)" stroke="url(#aboutGrad)" stroke-width="4.5"/><path d="M44 83 V37 H64 C76 37 82 43 82 52 C82 61 76 67 64 67 H55" fill="none" stroke="url(#aboutGrad)" stroke-width="8" stroke-linecap="round"/><circle cx="83" cy="29" r="4.5" fill="#33E0FF"/></svg>
+          <h2>PROMPTINO</h2>
+          <div class="fa-name">پرامپتی نو</div>
+          <p>پرامپتی نو، یک مرکز هوشمند برای دسترسی به ابزارهای هوش مصنوعی، ساخت پرامپت و برنامه‌نویسی است.</p>
+        </div>
+        <div class="glass-card creator-card">
+          <div class="creator-avatar">م</div>
+          <div><strong>محمد سامیار آسپنون</strong><small>سازنده و توسعه‌دهنده</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-contact">
+      <div class="page-inner">
+        <div class="section-head" style="margin-top:0"><div><h2>ارتباط با ما</h2><p>ایمیل یا ایتا</p></div></div>
+        <div class="glass-card contact-card">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+          <div class="contact-body"><strong>ایمیل</strong><span>Mohammad12@vatanmail.ir</span></div>
+          <div class="contact-actions">
+            <button class="btn btn-ghost btn-sm" data-copy="Mohammad12@vatanmail.ir">📋 کپی</button>
+            <a class="btn btn-primary btn-sm" href="mailto:Mohammad12@vatanmail.ir">✉️ ایمیل</a>
+          </div>
+        </div>
+        <div class="glass-card contact-card">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="contact-body"><strong>آیدی ایتا</strong><span>msa10001</span></div>
+          <div class="contact-actions"><button class="btn btn-ghost btn-sm" data-copy="msa10001">📋 کپی</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-favorites">
+      <div class="page-inner">
+        <div class="section-head" style="margin-top:0"><div><h2>علاقه‌مندی‌ها</h2><p>ذخیره‌شده‌ها</p></div></div>
+        <div class="chips" style="margin-bottom:12px"><button class="chip active" data-favtab="ai">ابزارها</button><button class="chip" data-favtab="prompts">پرامپت‌ها</button></div>
+        <div id="favAiList"></div>
+        <div id="favPromptList" class="hidden"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-history">
+      <div class="page-inner">
+        <div class="section-head" style="margin-top:0"><div><h2>تاریخچه</h2><p>فعالیت‌های اخیر</p></div><button class="btn btn-danger btn-sm" data-clear="history">پاک کردن</button></div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-privacy">
+      <div class="page-inner">
+        <div class="section-head" style="margin-top:0"><div><h2>حریم خصوصی</h2><p>اطلاعات شما امن است</p></div></div>
+        <div class="glass-card card-pad">
+          <h3 style="font-size:13px;margin-bottom:8px">🔒 سیاست حریم خصوصی</h3>
+          <p style="font-size:11.5px;line-height:2;color:var(--muted)">
+            PROMPTINO تمام تنظیمات، علاقه‌مندی‌ها و تاریخچه شما را فقط روی دستگاه خودتان (localStorage) ذخیره می‌کند.
+            هیچ‌گونه اطلاعاتی به سرورهای ما ارسال نمی‌شود. لینک‌هایی که به سایت‌های خارجی باز می‌شوند تابع سیاست حریم خصوصی خودشان هستند.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-myket">
+      <div class="page-inner">
+        <div class="myket-hero">
+          <div class="myket-alive" id="myketAlive" role="img" aria-label="Myket">
+            <div class="myket-halo"></div>
+            <div class="myket-rings"><span></span><span></span><span></span></div>
+            <div class="myket-orbit">
+              <span class="myket-dot"></span><span class="myket-dot"></span>
+              <span class="myket-dot"></span><span class="myket-dot"></span>
+            </div>
+            <div class="myket-core">
+              <img src="https://myket.ir/core/images/logo/icon.svg" alt="Myket" class="myket-core-img">
+              <div class="myket-shimmer"></div>
+              <span class="myket-spark s1"></span><span class="myket-spark s2"></span>
+              <span class="myket-spark s3"></span><span class="myket-spark s4"></span>
+            </div>
+            <div class="myket-live-status"><span class="live-dot"></span><span>LIVE · MYKET</span></div>
+          </div>
+          <h2 class="myket-hero-title">PROMPTINO <span style="color:var(--muted);font-weight:400">×</span> <span class="myket-grad">مایکت</span></h2>
+          <p class="myket-hero-sub">افتخار می‌کنیم که PROMPTINO در فروشگاه اندرویدی مایکت منتشر شده است — بستری امن، حرفه‌ای و در دسترس برای همه کاربران ایرانی.</p>
+          <div class="publish-badge">
+            <img src="https://myket.ir/core/images/logo/icon.svg" alt="Myket">
+            <span>مخصوص انتشار در مایکت</span>
+          </div>
+        </div>
+
+        <div class="glass-card thanks-card">
+          <div class="section-head" style="margin:0 0 12px"><div><h2 style="font-size:16px">🌟 تقدیر و تشکر از تیم مایکت</h2></div></div>
+          <p class="lead">انتشار یک برنامه در یک فروشگاه معتبر، صرفاً یک اقدام فنی نیست؛ بلکه یک <strong>داستان اعتماد</strong> است. داستانی که از یک ایده ساده شروع می‌شود و با همراهی تیمی حرفه‌ای به دست میلیون‌ها کاربر می‌رسد. ما در PROMPTINO افتخار می‌کنیم که این داستان را با مایکت نوشته‌ایم.</p>
+          <p>انتشار PROMPTINO در <span class="hl">فروشگاه اندرویدی مایکت</span>، نقطه عطفی در مسیر رشد و بالندگی این برنامه است. مایکت با فراهم کردن بستری امن، پرقدرت و کاملاً بومی، این امکان را به ما داد تا بتوانیم محصولی ایرانی را به میلیون‌ها کاربر فارسی‌زبان در سراسر کشور برسانیم؛ کاربرانی که امروز می‌توانند بدون واسطه و بدون محدودیت، به دنیای هوش مصنوعی، پرامپت‌نویسی حرفه‌ای و کدنویسی متصل شوند.</p>
+          <p><strong>تیم PROMPTINO</strong> از تمامی همکاران پرتلاش مایکت — از تیم بررسی و تأیید برنامه‌ها که با دقتی مثال‌زدنی سلامت و امنیت نرم‌افزارها را تضمین می‌کنند، تا تیم‌های فنی و زیرساخت که پایداری و سرعت دسترسی را برای کاربران فراهم می‌سازند، تا تیم پشتیبانی که همواره در کنار توسعه‌دهندگان است — صمیمانه قدردانی می‌کند. هر یک از شما سهمی ارزشمند در مسیر موفقیت این برنامه داشته‌اید.</p>
+          <p>ما باور داریم که مایکت، بیش از یک فروشگاه اپلیکیشن، یک <span class="hl">اکوسیستم فناوری ایرانی</span> است. اکوسیستمی که با حمایت از توسعه‌دهندگان داخلی، به رشد نوآوری، اشتغال‌آفرینی و خودباوری ملی کمک می‌کند. انتشار برنامه‌ای مانند PROMPTINO که به طور کامل توسط یک تیم ایرانی طراحی و توسعه یافته، گامی کوچک در جهت تحقق این هدف بزرگ است. ما به این همراهی افتخار می‌کنیم.</p>
+          <p>بدون پشتیبانی مایکت، دسترسی کاربران ایرانی به ابزارهای هوش مصنوعی با این سادگی ممکن نبود. مایکت با ایجاد فضایی امن برای انتشار برنامه‌ها، به توسعه‌دهندگان این اطمینان را می‌دهد که محصولشان در محیطی حرفه‌ای و قابل اعتماد به دست کاربران برسد. این اعتماد، سرمایه‌ای است که هیچ‌گاه از یاد نخواهیم برد.</p>
+          <p>ما متعهد می‌شویم که PROMPTINO را همواره به‌روز، امن و در دسترس نگه داریم. <strong>به‌روزرسانی‌های منظم</strong>، <strong>افزودن ابزارهای جدید هوش مصنوعی</strong>، <strong>بهبود مستمر عملکرد</strong> و <strong>احترام کامل به حریم خصوصی کاربران</strong>، تعهدی است که به مایکت و به همه کاربران آن داریم.</p>
+          <p>امروز که PROMPTINO در کنار هزاران برنامه ارزشمند دیگر در مایکت عرضه شده است، احساس غرور می‌کنیم که بخشی از این خانواده بزرگ فناوری ایرانی هستیم. این تازه آغاز راه است و ما با انگیزه‌ای دوچندان، مسیر پیشرفت را ادامه خواهیم داد. از صمیم قلب از تیم مایکت سپاسگزاریم و برای همه اعضای این خانواده پرتلاش، آرزوی موفقیت‌های روزافزون داریم.</p>
+          <div class="thanks-signature">
+            <div><strong>با احترام و سپاس فراوان</strong><small>تیم توسعه‌دهنده PROMPTINO</small></div>
+            <div class="sig-logo"><img src="https://myket.ir/core/images/logo/icon.svg" alt="Myket"></div>
+          </div>
+        </div>
+
+        <div class="glass-card quote-card">
+          <div class="quote-mark">”</div>
+          <blockquote>مایکت، خانه‌ای امن برای ایده‌های ایرانی است. افتخار می‌کنیم که PROMPTINO در این خانه رشد کرد و به دست کاربران رسید.</blockquote>
+          <cite>— تیم PROMPTINO</cite>
+        </div>
+
+        <div class="stats-grid">
+          <div class="glass-card stat-card">
+            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <strong>انتشار امن</strong><small>بررسی دقیق مایکت</small>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <strong>دسترسی سریع</strong><small>زیرساخت مایکت</small>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20"/><path d="M12 2a15 15 0 0 0 0 20"/></svg></div>
+            <strong>بومی و ایرانی</strong><small>برای فارسی‌زبانان</small>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+            <strong>با عشق ساخته شد</strong><small>برای کاربران ایرانی</small>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a href="https://myket.ir" target="_blank" rel="noopener" class="btn btn-primary" style="background:linear-gradient(135deg,#0091EA,#00B0FF);box-shadow:0 12px 32px rgba(0,145,234,.38)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+            مشاهده در مایکت
+          </a>
+          <button class="btn btn-ghost" data-copy="https://myket.ir">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            کپی لینک مایکت
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="nav-item active" data-nav="home">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21V12h6v9"/></svg>
+      <span class="nav-label">خانه</span>
+    </button>
+    <button class="nav-item" data-nav="ai">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 9h.01M9 15h6"/></svg>
+      <span class="nav-label">AI</span>
+    </button>
+    <button class="nav-item" data-nav="prompt">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.5"/></svg>
+      <span class="nav-label">پرامپت</span>
+    </button>
+    <button class="nav-item" data-nav="code">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+      <span class="nav-label">کد</span>
+    </button>
+    <button class="nav-item nocode" data-nav="nocode">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/></svg>
+      <span class="nav-label">بدون کد</span>
+    </button>
+    <button class="nav-item" data-nav="more">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
+      <span class="nav-label">بیشتر</span>
+    </button>
+  </nav>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+(function(){
+'use strict';
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uuid = () => 'x' + Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
+const now = () => Date.now();
+const formatDate = ts => {
+  const diff = Math.floor((Date.now() - ts) / 1000);
+  if (diff < 60) return 'همین حالا';
+  if (diff < 3600) return Math.floor(diff/60) + ' دقیقه پیش';
+  if (diff < 86400) return Math.floor(diff/3600) + ' ساعت پیش';
+  return new Date(ts).toLocaleDateString('fa-IR');
+};
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('promptino:'+k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v){ try { localStorage.setItem('promptino:'+k, JSON.stringify(v)); } catch {} },
+  remove(k){ try { localStorage.removeItem('promptino:'+k); } catch {} }
+};
+const settings = Object.assign({ theme:'dark', animations:true, fontSize:13 }, store.get('settings', {}));
+const persistSettings = () => store.set('settings', settings);
+let favorites = store.get('favorites', { ai:[], prompts:[] });
+const persistFav = () => store.set('favorites', favorites);
+let history = store.get('history', []);
+const persistHistory = () => { if (history.length > 100) history = history.slice(0,100); store.set('history', history); };
+const addHistory = (type, title, meta='') => {
+  history.unshift({ id: uuid(), type, title, meta, ts: now() });
+  persistHistory(); renderHomeRecent();
+};
+
+function toast(msg, type='success'){
+  const c = $('#toastContainer');
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  const icons = {
+    success:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg>',
+    error:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>',
+    warning:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>'
+  };
+  el.innerHTML = `<div class="toast-icon">${icons[type]||icons.info}</div><div class="toast-msg">${escapeHTML(msg)}</div><div class="toast-progress"></div>`;
+  c.appendChild(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 400); }, 2900);
+}
+
+function confirmModal(title, msg, onConfirm){
+  const back = document.createElement('div');
+  back.className = 'modal-backdrop';
+  back.innerHTML = `<div class="modal-card"><h3>${escapeHTML(title)}</h3><p>${escapeHTML(msg)}</p><div class="modal-actions"><button class="btn btn-ghost btn-sm" data-cancel>انصراف</button><button class="btn btn-danger btn-sm" data-ok>تایید</button></div></div>`;
+  document.body.appendChild(back);
+  back.addEventListener('click', e => {
+    if (e.target === back || e.target.hasAttribute('data-cancel')) back.remove();
+    else if (e.target.hasAttribute('data-ok')){ back.remove(); onConfirm(); }
+  });
+}
+
+const PAGE_TITLES = {
+  home:'خانه', ai:'هوش مصنوعی', prompt:'پرامپت‌ساز', code:'کدنویسی',
+  nocode:'ساخت بدون کد', more:'بیشتر', settings:'تنظیمات', about:'درباره ما',
+  contact:'ارتباط با ما', favorites:'علاقه‌مندی‌ها', history:'تاریخچه',
+  privacy:'حریم خصوصی', myket:'انتشار در مایکت'
+};
+const SUB_PAGES = ['settings','about','contact','favorites','history','privacy','myket'];
+let currentPage = 'home';
+
+function navigate(name){
+  const target = $('#page-' + name);
+  if (!target) return;
+  $$('.page').forEach(p => p.classList.remove('active'));
+  target.classList.add('active');
+  $$('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.nav === name));
+  currentPage = name;
+  const isSub = SUB_PAGES.includes(name);
+  $('#backBtn').classList.toggle('hidden', !isSub);
+  $('#headerBrand').classList.toggle('hidden', isSub);
+  $('#headerTitle').classList.toggle('hidden', !isSub);
+  $('#headerTitle').textContent = PAGE_TITLES[name] || 'PROMPTINO';
+  const myketBadgeEl = $('#headerMyketBadge');
+  if (myketBadgeEl) myketBadgeEl.classList.toggle('hidden', isSub);
+  window.scrollTo({top:0, behavior:'smooth'});
+  if (name === 'nocode') startBetaBanner();
+  if (name === 'prompt') startPromptBetaBanner();
+  if (name === 'favorites') renderFavorites();
+  if (name === 'history') renderHistory();
+  if (name === 'prompt') renderPromptTab();
+  if (name === 'myket') setTimeout(initMyketAlive, 60);
+  document.querySelectorAll('.overlay').forEach(o => o.remove());
+}
+window.navigate = navigate;
+
+document.addEventListener('click', e => {
+  const navEl = e.target.closest('[data-nav]');
+  if (navEl) { e.preventDefault(); navigate(navEl.dataset.nav); }
+});
+$('#backBtn').addEventListener('click', () => navigate('more'));
+
+/* SPLASH */
+const splashCanvas = $('#splashParticles');
+let splashCtx, splashParticles = [], splashRaf;
+function initSplashParticles(){
+  splashCtx = splashCanvas.getContext('2d');
+  const resize = () => { splashCanvas.width = innerWidth; splashCanvas.height = innerHeight; };
+  resize(); window.addEventListener('resize', resize);
+  for (let i=0;i<48;i++){
+    splashParticles.push({x:Math.random()*innerWidth, y:Math.random()*innerHeight, r:Math.random()*2+0.5, vx:(Math.random()-0.5)*0.3, vy:(Math.random()-0.5)*0.3, a:Math.random()*0.5+0.2});
+  }
+  const loop = () => {
+    splashCtx.clearRect(0,0,splashCanvas.width,splashCanvas.height);
+    splashParticles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x<0||p.x>splashCanvas.width) p.vx*=-1;
+      if (p.y<0||p.y>splashCanvas.height) p.vy*=-1;
+      splashCtx.beginPath();
+      splashCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      splashCtx.fillStyle = `rgba(${150+Math.random()*50},${120+Math.random()*80},255,${p.a})`;
+      splashCtx.fill();
+    });
+    splashRaf = requestAnimationFrame(loop);
+  };
+  loop();
+}
+initSplashParticles();
+
+function startSplash(){
+  const bar = $('#splashProgressBar'), pct = $('#splashPercent');
+  let p = 0;
+  const iv = setInterval(() => {
+    p += Math.random() * 14 + 6;
+    if (p >= 100){ p = 100; clearInterval(iv);
+      setTimeout(() => {
+        $('#splash').classList.add('exit');
+        cancelAnimationFrame(splashRaf);
+        setTimeout(() => {
+          $('#app').classList.remove('hidden');
+          applySettings();
+          renderAll();
+        }, 600);
+      }, 350);
+    }
+    bar.style.width = p + '%';
+    pct.textContent = Math.round(p) + '%';
+  }, 150);
+}
+startSplash();
+
+/* AI DATA */
+const AI_TOOLS = [
+  { id:'chatgpt', name:'ChatGPT', company:'OpenAI', domain:'chatgpt.com', url:'https://chatgpt.com/', desc:'دستیار هوش مصنوعی مکالمه‌ای پیشرو برای نوشتن، کد و ایده‌پردازی.', cat:'chat' },
+  { id:'gemini', name:'Gemini', company:'Google', domain:'gemini.google.com', url:'https://gemini.google.com/', desc:'هوش مصنوعی چندوجهی گوگل با قابلیت درک تصویر، صدا و متن.', cat:'chat' },
+  { id:'claude', name:'Claude', company:'Anthropic', domain:'claude.ai', url:'https://claude.ai/', desc:'دستیار دقیق و قابل‌اعتماد برای تحلیل متن و کدنویسی.', cat:'chat' },
+  { id:'deepseek', name:'DeepSeek', company:'DeepSeek', domain:'deepseek.com', url:'https://chat.deepseek.com/', desc:'مدل استدلالی قدرتمند و متن‌باز با تمرکز بر ریاضی و کد.', cat:'chat' },
+  { id:'copilot', name:'Copilot', company:'Microsoft', domain:'copilot.microsoft.com', url:'https://copilot.microsoft.com/', desc:'دستیار هوشمند مایکروسافت با دسترسی به وب و تولید تصویر.', cat:'chat' },
+  { id:'perplexity', name:'Perplexity', company:'Perplexity AI', domain:'perplexity.ai', url:'https://www.perplexity.ai/', desc:'موتور جستجوی هوشمند با پاسخ‌های مستند به منابع.', cat:'search' },
+  { id:'grok', name:'Grok', company:'xAI', domain:'grok.com', url:'https://grok.com/', desc:'چت‌بات جسور xAI با دسترسی به اطلاعات زنده شبکه X.', cat:'chat' },
+  { id:'meta', name:'Meta AI', company:'Meta', domain:'meta.ai', url:'https://www.meta.ai/', desc:'دستیار متا در واتساپ، اینستاگرام و وب.', cat:'chat' },
+  { id:'mistral', name:'Mistral AI', company:'Mistral', domain:'chat.mistral.ai', url:'https://chat.mistral.ai/', desc:'مدل‌های اروپایی سریع و متن‌باز برای چت و کد.', cat:'chat' },
+  { id:'qwen', name:'Qwen', company:'Alibaba', domain:'chat.qwen.ai', url:'https://chat.qwen.ai/', desc:'هوش مصنوعی چندزبانه علی‌بابا با پشتیبانی فارسی.', cat:'chat' },
+  { id:'poe', name:'Poe', company:'Quora', domain:'poe.com', url:'https://poe.com/', desc:'پلتفرم چت با دسترسی به ده‌ها مدل هوش مصنوعی.', cat:'chat' },
+  { id:'hf', name:'Hugging Face', company:'Hugging Face', domain:'huggingface.co', url:'https://huggingface.co/', desc:'بزرگ‌ترین هاب مدل‌ها و دموهای متن‌باز هوش مصنوعی.', cat:'platform' }
+];
+const AI_CATS = [
+  { id:'all', label:'همه' },
+  { id:'chat', label:'چت‌بات' },
+  { id:'search', label:'جستجو' },
+  { id:'platform', label:'پلتفرم' }
+];
+const aiLogoSrc = domain => `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
+
+function aiCardHTML(tool, i){
+  const isFav = favorites.ai.includes(tool.id);
+  return `
+    <article class="glass-card ai-card stagger" style="--i:${i}">
+      <div class="ai-card-top">
+        <div class="ai-logo-wrap">
+          <img class="ai-logo" src="${aiLogoSrc(tool.domain)}" alt="${escapeHTML(tool.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="logo-fallback">${escapeHTML(tool.name.slice(0,2))}</div>
+        </div>
+        <div style="min-width:0">
+          <h3>${escapeHTML(tool.name)}</h3>
+          <div class="company">${escapeHTML(tool.company)}</div>
+        </div>
+        <button class="icon-btn fav-btn ${isFav?'active':''}" data-fav-ai="${tool.id}" aria-label="علاقه‌مندی">
+          <svg viewBox="0 0 24 24" fill="${isFav?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        </button>
+      </div>
+      <p class="desc">${escapeHTML(tool.desc)}</p>
+      <div class="ai-card-bottom">
+        <button class="btn btn-primary btn-sm" data-open-ai="${tool.id}">باز کردن ↗</button>
+      </div>
+    </article>`;
+}
+
+let aiFilter = 'all';
+function renderAIHub(){
+  $('#aiFilters').innerHTML = AI_CATS.map(c => `<button class="chip ${c.id===aiFilter?'active':''}" data-aifilter="${c.id}">${c.label}</button>`).join('');
+  const list = AI_TOOLS.filter(t => aiFilter === 'all' || t.cat === aiFilter);
+  $('#aiGrid').innerHTML = list.map((t,i) => aiCardHTML(t,i)).join('');
+  $('#featuredTools').innerHTML = AI_TOOLS.slice(0,3).map((t,i) => aiCardHTML(t,i)).join('');
+}
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-aifilter]');
+  if (f){ aiFilter = f.dataset.aifilter; renderAIHub(); return; }
+  const open = e.target.closest('[data-open-ai]');
+  if (open){
+    const tool = AI_TOOLS.find(t => t.id === open.dataset.openAi);
+    if (tool){ window.open(tool.url, '_blank', 'noopener'); addHistory('ai', tool.name, tool.url); }
+    return;
+  }
+  const fav = e.target.closest('[data-fav-ai]');
+  if (fav){
+    const id = fav.dataset.favAi;
+    const idx = favorites.ai.indexOf(id);
+    if (idx >= 0){ favorites.ai.splice(idx,1); toast('از علاقه‌مندی‌ها حذف شد','info'); }
+    else { favorites.ai.push(id); toast('به علاقه‌مندی‌ها اضافه شد'); }
+    persistFav(); renderAIHub(); renderHomeFavorites(); renderFavorites();
+    return;
+  }
+});
+
+function renderHomeFavorites(){
+  const list = AI_TOOLS.filter(t => favorites.ai.includes(t.id)).slice(0,4);
+  const c = $('#homeFavorites');
+  if (!list.length){
+    c.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><h4>هنوز ابزاری ذخیره نکرده‌ای</h4><p>روی ستاره کنار ابزارها بزن.</p></div>`;
+    return;
+  }
+  c.innerHTML = list.map((t,i) => aiCardHTML(t,i)).join('');
+}
+function renderHomeRecent(){
+  const list = history.slice(0,4);
+  const c = $('#homeRecent');
+  if (!list.length){
+    c.innerHTML = `<div class="empty-state"><h4>فعالیتی ثبت نشده</h4><p>وقتی از ابزارها استفاده کنی اینجا نمایش داده می‌شود.</p></div>`;
+    return;
+  }
+  c.innerHTML = list.map(h => `<div class="list-item"><span style="width:7px;height:7px;border-radius:50%;background:var(--secondary);box-shadow:0 0 12px var(--secondary);flex-shrink:0"></span><div class="list-item-main"><strong>${escapeHTML(h.title)}</strong><small>${escapeHTML(h.meta || h.type)}</small></div><time style="font-size:9px;color:var(--muted-2);white-space:nowrap">${formatDate(h.ts)}</time></div>`).join('');
+}
+
+/* PROMPT TEMPLATES */
+const PROMPT_TEMPLATES = [
+  { id:'img1', cat:'image', title:'پرتره سینمایی', icon:'🎬', text:'یک پرتره سینمایی فوق‌واقع‌گرا از [شخص] با نورپردازی Rembrandt، پس‌زمینه بوکه، عمق میدان کم، رنگ‌بندی سرد، جزئیات پوست 8K، لنز 85mm f/1.4.' },
+  { id:'img2', cat:'image', title:'منظره سایبرپانک', icon:'🌃', text:'شهر آینده‌نگر سایبرپانک زیر باران نئونی، آسمان بنفش، انعکاس چراغ‌ها روی آسفالت خیس، مه سبک، سبک سینمایی، رزولوشن 4K.' },
+  { id:'img3', cat:'image', title:'لوگو مینیمال', icon:'✏️', text:'یک لوگوی مینیمال و مدرن برای برند [نام]، تک‌رنگ، خطوط تمیز، فضای منفی متعادل، وکتور، پس‌زمینه سفید.' },
+  { id:'img4', cat:'image', title:'پرتره فانتزی', icon:'🧝', text:'پرتره یک شخصیت فانتزی افسانه‌ای با جزئیات زیاد، لباس‌های دست‌بافت، جواهرات درخشان، نور طلایی، سبک هنری Greg Rutkowski، رزولوشن بالا.' },
+  { id:'img5', cat:'image', title:'محصول لوکس', icon:'💎', text:'عکس محصول لوکس [محصول] روی سطح سنگ مرمر، نورپردازی نرم استودیویی، بازتاب شیشه‌ای، قطره‌های آب، پس‌زمینه تیره، حس پرمیوم، 8K.' },
+  { id:'img6', cat:'image', title:'دکوراسیون مدرن', icon:'🏠', text:'دکوراسیون داخلی مینیمال و مدرن یک اتاق نشیمن، پنجره بزرگ، نور طبیعی، گیاهان سبز، مبلمان چوبی روشن، سبک اسکاندیناوی.' },
+  { id:'img7', cat:'image', title:'روباه قطبی', icon:'🦊', text:'یک روباه قطبی بامزه با کلاه بافت‌دار زمستانی در برف، نور نرم بعدازظهر، بوکه، سبک عکاسی حیات وحش، فوکوس چشم.' },
+  { id:'img8', cat:'image', title:'کهکشان راه شیری', icon:'🌌', text:'منظره کهکشان راه شیری از روی کوه، ستاره‌های درخشان، مه رنگی سحابی، نوردهی طولانی، سبک عکاسی نجومی، رزولوشن بالا.' },
+  { id:'img9', cat:'image', title:'پیکسل آرت', icon:'🕹️', text:'یک صحنه پیکسل آرت 16-بیتی از [موضوع]، پالت رنگ محدود، حس نوستالژیک بازی‌های رترو، جزئیات دقیق پیکسل به پیکسل.' },
+  { id:'img10', cat:'image', title:'پرتره آبرنگ', icon:'🎨', text:'پرتره هنری با سبک آبرنگ روی کاغذ، لکه‌های رنگ طبیعی، خطوط روان، پالت ملایم پاستلی، امضای هنرمند در گوشه.' },
+  { id:'vid1', cat:'video', title:'ویدیوی محصول', icon:'🎥', text:'ویدیوی 10 ثانیه‌ای سینمایی از [محصول]، حرکت دوربین آرام، نورپردازی استودیویی، پس‌زمینه گرادیانت تیره، حس لوکس، 4K 60fps.' },
+  { id:'vid2', cat:'video', title:'انیمیشن لوگو', icon:'✨', text:'انیمیشن 5 ثانیه‌ای لوگوی [نام]، خطوط نورانی که حرکت می‌کنند و به هم می‌پیوندند، پس‌زمینه تیره، پایان با درخشش، سبک مینیمال.' },
+  { id:'vid3', cat:'video', title:'تیزر اپلیکیشن', icon:'📱', text:'تیزر 15 ثانیه‌ای برای اپلیکیشن [نام]، نمایش رابط کاربری در حال حرکت، ترنزیشن نرم بین صفحات، موسیقی الکترونیک، سبک مدرن.' },
+  { id:'vid4', cat:'video', title:'منظره طبیعی', icon:'🏔️', text:'ویدیوی 8 ثانیه‌ای از غروب خورشید روی کوه‌های برفی، ابرهای متحرک، نور طلایی، حرکت آرام دوربین، سینمایی.' },
+  { id:'vid5', cat:'video', title:'لوپ پس‌زمینه', icon:'🔁', text:'لوپ ویدیویی 6 ثانیه‌ای انتزاعی از ذرات نورانی بنفش و آبی، حرکت آرام، پس‌زمینه تیره، مناسب برای وب‌سایت.' },
+  { id:'web1', cat:'web', title:'لندینگ SaaS', icon:'🌐', text:'یک لندینگ پیج مدرن برای محصول SaaS با هدر چسبان، هیرو با تصویر محصول، بخش ویژگی‌ها با آیکون، تستیمونیال، پلن قیمت، فوتر، ریسپانسیو کامل، دارک مود.' },
+  { id:'web2', cat:'web', title:'پورتفولیو', icon:'💼', text:'سایت پورتفولیو شخصی برای توسعه‌دهنده با بخش هیرو، درباره من، مهارت‌ها، پروژه‌ها با کارت، تماس، انیمیشن اسکرول، تم دارک.' },
+  { id:'web3', cat:'web', title:'فروشگاه آنلاین', icon:'🛒', text:'فروشگاه آنلاین ساده با گرید محصولات، فیلتر دسته‌بندی، جستجو، سبد خرید، صفحه جزئیات محصول، طراحی مینیمال و ریسپانسیو.' },
+  { id:'web4', cat:'web', title:'وبلاگ شخصی', icon:'📝', text:'وبلاگ شخصی با صفحه اصلی لیست پست‌ها، صفحه تک پست با تایپوگرافی زیبا، بخش دسته‌بندی، جستجو، کامنت، تم روشن/تیره.' },
+  { id:'web5', cat:'web', title:'داشبورد مدیریت', icon:'📊', text:'داشبورد مدیریت با سایدبار، هدر، کارت‌های آمار، نمودار خطی و دایره‌ای، جدول داده، حالت تیره، ریسپانسیو.' },
+  { id:'web6', cat:'web', title:'صفحه ورود', icon:'🔐', text:'صفحه ورود مدرن با فرم ایمیل/رمز، دکمه ورود با گوگل، لینک بازیابی رمز، پس‌زمینه گرادیانت متحرک، اعتبارسنجی.' },
+  { id:'web7', cat:'web', title:'سایت رستوران', icon:'🍽️', text:'سایت رستوران با هیرو تصویر غذا، منوی دسته‌بندی‌شده، گالری، نظرات مشتریان، رزرو میز، نقشه، فوتر، ریسپانسیو.' },
+  { id:'web8', cat:'web', title:'سایت خبری', icon:'📰', text:'سایت خبری با اسلایدر خبر فوری، گرید دسته‌بندی، بخش ویدیو، خبرنامه، طراحی حرفه‌ای، دارک مود.' },
+  { id:'app1', cat:'app', title:'اپ مدیریت وظایف', icon:'✅', text:'اپلیکیشن مدیریت وظایف با صفحه خانه، افزودن تسک، دسته‌بندی، تقویم، یادآور، آمار پیشرفت، طراحی مینیمال و ریسپانسیو.' },
+  { id:'app2', cat:'app', title:'اپ تناسب اندام', icon:'💪', text:'اپلیکیشن تناسب اندام با پروفایل، برنامه تمرین، شمارش کالری، نمودار پیشرفت، مربی AI، تم تیره، انیمیشن روان.' },
+  { id:'app3', cat:'app', title:'اپ چت', icon:'💬', text:'اپلیکیشن چت با لیست مکالمه، صفحه چت، ارسال پیام، آواتار، وضعیت آنلاین، جستجو، تم دارک، ریسپانسیو.' },
+  { id:'app4', cat:'app', title:'اپ فروشگاهی', icon:'🛍️', text:'اپلیکیشن فروشگاهی موبایل با صفحه خانه، جستجو، سبد خرید، پروفایل، سفارش‌ها، طراحی مدرن با کارت‌های محصول.' },
+  { id:'app5', cat:'app', title:'بازی حدس کلمه', icon:'🎮', text:'بازی حدس کلمه فارسی با صفحه شروع، صفحه بازی، صفحه برد/باخت، امتیاز، راهنما، طراحی جذاب با انیمیشن‌های روان.' },
+  { id:'hc1', cat:'htmlcss', title:'کارت محصول', icon:'🃏', text:'یک کارت محصول با تصویر، عنوان، قیمت، دکمه افزودن به سبد، نشان تخفیف، افکت hover سه‌بعدی، HTML+CSS خالص.' },
+  { id:'hc2', cat:'htmlcss', title:'منوی ریسپانسیو', icon:'📋', text:'یک منوی ناوبری ریسپانسیو با لوگو، لینک‌ها، دکمه CTA، همبرگر منو در موبایل، انیمیشن نرم.' },
+  { id:'hc3', cat:'htmlcss', title:'گالری گرید', icon:'🖼️', text:'گالری تصاویر با CSS Grid، فیلتر دسته‌بندی، افکت لایت‌باکس، توضیح hover، ریسپانسیو کامل.' },
+  { id:'hc4', cat:'htmlcss', title:'فرم تماس', icon:'✉️', text:'فرم تماس با فیلد نام، ایمیل، موضوع، پیام، اعتبارسنجی، دکمه ارسال با انیمیشن لودینگ، طراحی شیشه‌ای.' },
+  { id:'hc5', cat:'htmlcss', title:'دکمه‌های گرادیانت', icon:'🔘', text:'مجموعه‌ای از ۱۰ دکمه مدرن با گرادیانت، سایه، افکت hover نورانی، انیمیشن کلیک، HTML+CSS خالص.' },
+  { id:'hc6', cat:'htmlcss', title:'بخش هیرو', icon:'🎯', text:'بخش هیرو لندینگ با تیتر بزرگ گرادیانت، زیرعنوان، دو دکمه CTA، تصویر شناور، پس‌زمینه ذرات متحرک، ریسپانسیو.' },
+  { id:'js1', cat:'js', title:'Todo List', icon:'📝', text:'اپلیکیشن Todo List با JavaScript خالص: افزودن، حذف، ویرایش، علامت زدن، فیلتر، ذخیره در localStorage.' },
+  { id:'js2', cat:'js', title:'اسلایدر', icon:'🎞️', text:'اسلایدر تصاویر با دکمه قبلی/بعدی، نوار پیشرفت، اسلاید خودکار، سوایپ لمسی، ایندیکیتور، JavaScript خالص.' },
+  { id:'js3', cat:'js', title:'ماشین حساب', icon:'🧮', text:'ماشین حساب با صفحه نمایش، دکمه‌های اعداد و عملگرها، پشتیبانی کیبورد، تاریخچه محاسبات، طراحی مدرن.' },
+  { id:'js4', cat:'js', title:'تبدیل تاریخ شمسی', icon:'📅', text:'تابع تبدیل تاریخ میلادی به شمسی و برعکس در JavaScript، با اعتبارسنجی و تست نمونه.' },
+  { id:'js5', cat:'js', title:'جستجوی زنده', icon:'🔍', text:'جستجوی زنده در لیست داده‌ها با فیلتر لحظه‌ای، هایلایت نتایج، حالت خالی، انیمیشن، JavaScript خالص.' },
+  { id:'py1', cat:'python', title:'وب‌اسکرپینگ', icon:'🕷️', text:'اسکریپت پایتون برای وب‌اسکرپینگ با requests و BeautifulSoup، ذخیره در CSV، مدیریت خطا.' },
+  { id:'py2', cat:'python', title:'ربات تلگرام', icon:'🤖', text:'ربات تلگرام ساده با python-telegram-bot، دستور /start، /help، ارسال پیام، ذخیره کاربران در SQLite.' },
+  { id:'py3', cat:'python', title:'تحلیل CSV', icon:'📊', text:'اسکریپت پایتون با pandas برای خواندن CSV، پاکسازی داده، آمار توصیفی، نمودار با matplotlib.' },
+  { id:'py4', cat:'python', title:'API با FastAPI', icon:'⚡', text:'سرور FastAPI با endpoint های CRUD، مدل Pydantic، احراز هویت JWT، مستندات خودکار.' },
+  { id:'edu1', cat:'edu', title:'طرح درس هفتگی', icon:'📚', text:'یک طرح درس هفتگی برای موضوع [موضوع] مناسب مقطع [مقطع]، با اهداف یادگیری، فعالیت‌ها، ارزیابی، تکلیف.' },
+  { id:'edu2', cat:'edu', title:'توضیح ساده', icon:'💡', text:'مفهوم [مفهوم] را به زبان ساده برای یک نوجوان ۱۵ ساله توضیح بده، با مثال روزمره و سه سوال.' },
+  { id:'edu3', cat:'edu', title:'آزمون چندگزینه‌ای', icon:'📝', text:'یک آزمون ۱۰ سوالی چندگزینه‌ای از مبحث [مبحث] بساز، با ۴ گزینه، پاسخ صحیح، توضیح پاسخ.' },
+  { id:'edu4', cat:'edu', title:'خلاصه کتاب', icon:'📖', text:'کتاب [نام] را در ۵۰۰ کلمه خلاصه کن، نکات کلیدی، نقل‌قول‌های مهم، و ۳ درس عملی.' },
+  { id:'wr1', cat:'write', title:'داستان کوتاه', icon:'📖', text:'یک داستان کوتاه ۸۰۰ کلمه‌ای در ژانر [ژانر] با شخصیت اصلی [نام]، کشمکش، اوج، پایان غیرمنتظره.' },
+  { id:'wr2', cat:'write', title:'مقاله وبلاگ', icon:'✍️', text:'یک مقاله ۱۰۰۰ کلمه‌ای درباره [موضوع] بنویس، با مقدمه جذاب، بدنه ساختاریافته، مثال، نتیجه‌گیری، سئو-friendly.' },
+  { id:'wr3', cat:'write', title:'پست اینستاگرام', icon:'📸', text:'یک کپشن جذاب اینستاگرام برای [موضوع] بنویس، با قلاب قوی، داستان کوتاه، دعوت به اقدام، هشتگ.' },
+  { id:'wr4', cat:'write', title:'ایمیل حرفه‌ای', icon:'📧', text:'یک ایمیل حرفه‌ای برای [هدف] بنویس، با موضوع جذاب، سلام مناسب، بدنه شفاف، دعوت به اقدام.' },
+  { id:'wr5', cat:'write', title:'شعر فارسی', icon:'🌸', text:'یک شعر فارسی کوتاه با موضوع [موضوع] و وزن [وزن] بنویس، با تصویرسازی شاعرانه، قافیه داخلی.' },
+  { id:'mk1', cat:'marketing', title:'استراتژی محتوا', icon:'📈', text:'یک استراتژی محتوای ۳۰ روزه برای برند [برند] بساز، با تقویم انتشار، انواع محتوا، پلتفرم‌ها، شاخص‌ها.' },
+  { id:'mk2', cat:'marketing', title:'کمپین تبلیغاتی', icon:'🎯', text:'یک کمپین تبلیغاتی برای [محصول] طراحی کن، با پیام اصلی، مخاطب هدف، کانال‌ها، بودجه، شاخص‌ها.' },
+  { id:'mk3', cat:'marketing', title:'تحلیل رقبا', icon:'🔎', text:'تحلیل رقبای [برند] را انجام بده: شناسایی ۵ رقیب اصلی، نقاط قوت/ضعف، فرصت‌ها، استراتژی تمایز.' },
+  { id:'mk4', cat:'marketing', title:'صفحه فرود فروش', icon:'💰', text:'کپی‌رایتینگ یک صفحه فرود فروش برای [محصول] بنویس، با تیتر قوی، مزایا، تستیمونیال، CTA.' },
+  { id:'ds1', cat:'design', title:'پالت رنگ برند', icon:'🎨', text:'یک پالت رنگ حرفه‌ای برای برند [نام] در حوزه [حوزه] پیشنهاد بده، با کدهای HEX، کاربرد هر رنگ، هارمونی.' },
+  { id:'ds2', cat:'design', title:'سیستم تایپوگرافی', icon:'🔤', text:'یک سیستم تایپوگرافی برای [پروژه] بساز، با فونت اصلی و ثانویه، اندازه‌ها، وزن‌ها، فاصله سطر، کاربرد.' },
+  { id:'ds3', cat:'design', title:'طراحی UI کارت', icon:'🃏', text:'طراحی UI یک کارت [نوع] را توصیف کن، با ابعاد، گرید، فاصله‌ها، سلسله‌مراتب بصری، رنگ‌ها، تایپوگرافی.' },
+  { id:'as1', cat:'assistant', title:'دستیار نوشتن', icon:'🤝', text:'به عنوان دستیار نوشتن حرفه‌ای، متن [متن] را بازنویسی کن: شفاف‌تر، جذاب‌تر، با گرامر صحیح.' },
+  { id:'as2', cat:'assistant', title:'مترجم دقیق', icon:'🌐', text:'متن زیر را از [زبان مبدا] به [زبان مقصد] ترجمه کن، با حفظ اصطلاحات، لحن، و ارائه توضیح: [متن].' },
+  { id:'as3', cat:'assistant', title:'مشاور کسب‌وکار', icon:'💼', text:'به عنوان مشاور کسب‌وکار، ایده [ایده] را تحلیل کن: بازار هدف، مدل درآمد، رقبا، ریسک‌ها، گام‌های اجرایی.' },
+  { id:'as4', cat:'assistant', title:'برنامه‌ریز سفر', icon:'✈️', text:'یک برنامه سفر [مدت] روزه به [مقصد] بچین، با جاذبه‌ها، رستوران، اقامت، بودجه، نکات فرهنگی.' }
+];
+const PROMPT_CATS = [
+  { id:'all', label:'همه' },
+  { id:'image', label:'تصویر' }, { id:'video', label:'ویدیو' }, { id:'web', label:'وب' },
+  { id:'app', label:'اپ' }, { id:'htmlcss', label:'HTML/CSS' }, { id:'js', label:'JS' },
+  { id:'python', label:'Python' }, { id:'edu', label:'آموزش' }, { id:'write', label:'نویسندگی' },
+  { id:'marketing', label:'بازاریابی' }, { id:'design', label:'طراحی' }, { id:'assistant', label:'دستیار' }
+];
+
+let promptCat = 'all';
+let currentPromptTab = 'templates';
+
+function renderPromptTab(){
+  $$('[data-ptab]').forEach(b => b.classList.toggle('active', b.dataset.ptab === currentPromptTab));
+  ['templates','custom','saved'].forEach(t => $('#ptab-' + t).classList.toggle('hidden', t !== currentPromptTab));
+  if (currentPromptTab === 'templates') renderTemplates();
+  if (currentPromptTab === 'saved') renderSavedPrompts();
+}
+document.addEventListener('click', e => {
+  const tab = e.target.closest('[data-ptab]');
+  if (tab){ currentPromptTab = tab.dataset.ptab; renderPromptTab(); return; }
+  const cat = e.target.closest('[data-pcat]');
+  if (cat){ promptCat = cat.dataset.pcat; renderTemplates(); return; }
+  const tpl = e.target.closest('[data-tpl]');
+  if (tpl){
+    const t = PROMPT_TEMPLATES.find(x => x.id === tpl.dataset.tpl);
+    if (t){
+      switchToCustomWithText(t.text);
+      addHistory('prompt', t.title, 'پرامپت آماده');
+      toast('پرامپت بارگذاری شد');
+    }
+  }
+});
+
+function renderTemplates(){
+  $('#promptCats').innerHTML = PROMPT_CATS.map(c => `<button class="chip ${c.id===promptCat?'active':''}" data-pcat="${c.id}">${c.label}</button>`).join('');
+  const list = PROMPT_TEMPLATES.filter(t => promptCat === 'all' || t.cat === promptCat);
+  $('#templateGrid').innerHTML = list.map((t,i) => `
+    <button class="glass-card template-card stagger" style="--i:${i%10}" data-tpl="${t.id}">
+      <div class="tpl-icon">${t.icon}</div>
+      <h4>${escapeHTML(t.title)}</h4>
+      <p>${escapeHTML(t.text.slice(0,90))}...</p>
+    </button>`).join('');
+}
+function switchToCustomWithText(text){
+  currentPromptTab = 'custom';
+  renderPromptTab();
+  $('#promptOutput').textContent = text;
+}
+function renderSavedPrompts(){
+  const c = $('#savedPromptsList');
+  if (!favorites.prompts.length){
+    c.innerHTML = `<div class="empty-state"><h4>پرامپتی ذخیره نشده</h4><p>وقتی پرامپتی ساختی، روی «ذخیره» بزن.</p></div>`;
+    return;
+  }
+  c.innerHTML = favorites.prompts.map((p, i) => `
+    <div class="list-item">
+      <div class="list-item-main"><strong>${escapeHTML(p.title)}</strong><small>${escapeHTML(p.text.slice(0,80))}...</small></div>
+      <button class="icon-btn" data-copy-saved="${i}">📋</button>
+      <button class="icon-btn" data-del-saved="${i}">✕</button>
+    </div>`).join('');
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-copy-saved]');
+  if (c){ navigator.clipboard.writeText(favorites.prompts[+c.dataset.copySaved].text); toast('کپی شد'); return; }
+  const d = e.target.closest('[data-del-saved]');
+  if (d){ favorites.prompts.splice(+d.dataset.delSaved, 1); persistFav(); renderSavedPrompts(); toast('حذف شد','info'); return; }
+});
+
+function buildCustomPrompt(){
+  const cat = $('#pCategory').value;
+  const name = $('#pName').value.trim() || 'پروژه بدون نام';
+  const platform = $('#pPlatform').value.trim() || 'Web';
+  const desc = $('#pDesc').value.trim() || 'بدون توضیح';
+  const style = $('#pStyle').value.trim() || 'مدرن';
+  const lang = $('#pLang').value;
+  const features = $('#pFeatures').value.trim() || 'بدون ویژگی خاص';
+  const format = $('#pFormat').value.trim() || 'کد کامل';
+  const labels = {image:'تولید تصویر',video:'تولید ویدیو',web:'توسعه وب',app:'اپلیکیشن موبایل',htmlcss:'HTML/CSS',js:'JavaScript',python:'Python',edu:'محتوای آموزشی',write:'نویسندگی',marketing:'بازاریابی',design:'طراحی گرافیک',assistant:'دستیار هوش مصنوعی'};
+  const typeLabel = labels[cat] || cat;
+  const outLang = lang === 'fa' ? 'فارسی' : 'English';
+  return `# پرامپت ${typeLabel} — ${name}
+
+## نقش
+تو یک متخصص ${typeLabel} هستی که قرار است یک خروجی حرفه‌ای، دقیق و کاربردی تولید کنی.
+
+## پروژه
+- نام پروژه: ${name}
+- پلتفرم هدف: ${platform}
+- زبان خروجی: ${outLang}
+- سبک بصری/نوشتاری: ${style}
+- ویژگی‌های موردنیاز: ${features}
+- فرمت خروجی: ${format}
+
+## توضیحات
+${desc}
+
+## الزامات کلیدی
+1. خروجی باید ساختاریافته، تمیز و قابل استفاده مستقیم باشد.
+2. تمام ویژگی‌های درخواستی پوشش داده شود.
+3. از بهترین شیوه‌های ${typeLabel} استفاده شود.
+4. کد/محتوای نهایی با توضیح کوتاه ارائه شود.
+
+## خروجی
+${format === 'کد کامل' ? 'کد کامل و آماده اجرا همراه با توضیحات ضروری.' : 'خروجی مطابق فرمت درخواستی: ' + format}
+`;
+}
+$('#generatePromptBtn').addEventListener('click', () => {
+  $('#promptOutput').textContent = buildCustomPrompt();
+  addHistory('prompt', 'پرامپت سفارشی', 'ساخت محلی');
+  toast('پرامپت تولید شد');
+});
+$('#clearPromptFormBtn').addEventListener('click', () => {
+  ['pName','pPlatform','pDesc','pStyle','pFeatures','pFormat'].forEach(id => $('#'+id).value = '');
+  $('#promptOutput').textContent = 'هنوز پرامپتی تولید نشده.';
+});
+$('#copyPromptBtn').addEventListener('click', () => {
+  const t = $('#promptOutput').textContent;
+  if (!t || t.includes('هنوز')) return toast('پرامپتی موجود نیست','error');
+  navigator.clipboard.writeText(t).then(() => toast('پرامپت کپی شد'));
+});
+$('#savePromptBtn').addEventListener('click', () => {
+  const t = $('#promptOutput').textContent;
+  if (!t || t.includes('هنوز')) return toast('پرامپتی موجود نیست','error');
+  const name = $('#pName').value.trim() || 'پرامپت بدون نام';
+  favorites.prompts.push({ id: uuid(), title: name, text: t, ts: now() });
+  persistFav(); renderSavedPrompts();
+  toast('پرامپت ذخیره شد');
+});
+$('#downloadPromptBtn').addEventListener('click', () => {
+  const t = $('#promptOutput').textContent;
+  if (!t) return;
+  download('prompt.txt', t);
+  toast('دانلود شد');
+});
+
+/* CODE STUDIO */
+const CODE_TEMPLATES = {
+  html:`<!DOCTYPE html>\n<html lang="fa" dir="rtl">\n<head>\n<meta charset="UTF-8">\n<title>صفحه من</title>\n</head>\n<body>\n  <h1>سلام PROMPTINO</h1>\n</body>\n</html>`,
+  css:`body {\n  font-family: sans-serif;\n  background: #0a0e1a;\n  color: #fff;\n  display: grid;\n  place-items: center;\n  height: 100vh;\n}`,
+  javascript:`console.log('PROMPTINO ready');\nconst greet = (name) => \`Hello, \${name}!\`;\ndocument.body.innerHTML = greet('PROMPTINO');`,
+  python:`def greet(name):\n    return f"Hello, {name}!"\n\nprint(greet("PROMPTINO"))`,
+  typescript:`interface User { name: string; age: number; }\nconst greet = (u: User): string => \`Hi \${u.name}\`;\nconsole.log(greet({ name: 'PROMPTINO', age: 1 }));`,
+  java:`public class Main {\n  public static void main(String[] args) {\n    System.out.println("Hello PROMPTINO");\n  }\n}`,
+  c:`#include <stdio.h>\nint main() {\n  printf("Hello PROMPTINO\\n");\n  return 0;\n}`,
+  cpp:`#include <iostream>\nint main() {\n  std::cout << "Hello PROMPTINO" << std::endl;\n  return 0;\n}`,
+  csharp:`using System;\nclass Program {\n  static void Main() {\n    Console.WriteLine("Hello PROMPTINO");\n  }\n}`,
+  php:`<?php\necho "Hello PROMPTINO";\n?>`,
+  ruby:`puts "Hello PROMPTINO"`,
+  go:`package main\nimport "fmt"\nfunc main() {\n  fmt.Println("Hello PROMPTINO")\n}`,
+  rust:`fn main() {\n  println!("Hello PROMPTINO");\n}`,
+  swift:`import Foundation\nprint("Hello PROMPTINO")`,
+  kotlin:`fun main() {\n  println("Hello PROMPTINO")\n}`,
+  dart:`void main() {\n  print('Hello PROMPTINO');\n}`,
+  sql:`SELECT id, name, email FROM users WHERE active = 1 ORDER BY name;`,
+  json:`{\n  "name": "PROMPTINO",\n  "version": "1.0"\n}`,
+  xml:`<?xml version="1.0"?>\n<app>\n  <name>PROMPTINO</name>\n</app>`,
+  yaml:`name: PROMPTINO\nversion: 1.0\nfeatures:\n  - ai\n  - prompt\n  - code`,
+  bash:`#!/bin/bash\necho "Hello PROMPTINO"`,
+  markdown:`# PROMPTINO\n## پرامپتی نو\nA premium AI hub.`
+};
+let currentLang = 'html';
+function updateCodeEditor(){
+  const ta = $('#codeEditor');
+  const hl = $('#highlightLayer');
+  hl.textContent = ta.value;
+  hl.className = 'language-' + (currentLang === 'js' ? 'javascript' : currentLang);
+  const lines = ta.value.split('\n').length;
+  let nums = '';
+  for (let i=1;i<=lines;i++) nums += i + '\n';
+  $('#lineNumbers').textContent = nums;
+  $('#statusLines').textContent = lines + ' خط';
+}
+$('#codeEditor').addEventListener('input', updateCodeEditor);
+$('#codeEditor').addEventListener('scroll', () => {
+  const ta = $('#codeEditor'), hl = $('#highlightLayer');
+  hl.parentElement.scrollTop = ta.scrollTop;
+  hl.parentElement.scrollLeft = ta.scrollLeft;
+});
+$('#codeLang').addEventListener('change', e => {
+  currentLang = e.target.value;
+  $('#editorFilename').textContent = 'untitled.' + (currentLang === 'javascript' ? 'js' : currentLang);
+  $('#statusLang').textContent = currentLang.toUpperCase();
+  updateCodeEditor();
+});
+$('#loadTemplateBtn').addEventListener('click', () => {
+  $('#codeEditor').value = CODE_TEMPLATES[currentLang] || '// ' + currentLang;
+  updateCodeEditor();
+  toast('قالب بارگذاری شد');
+});
+$('#copyCodeBtn').addEventListener('click', () => {
+  navigator.clipboard.writeText($('#codeEditor').value);
+  toast('کد کپی شد');
+});
+$('#downloadCodeBtn').addEventListener('click', () => {
+  download('code.' + (currentLang === 'javascript' ? 'js' : currentLang), $('#codeEditor').value);
+  toast('دانلود شد');
+});
+$('#clearCodeBtn').addEventListener('click', () => {
+  $('#codeEditor').value = '';
+  updateCodeEditor();
+  toast('پاک شد','info');
+});
+$('#fontSizeRange').addEventListener('input', e => {
+  settings.fontSize = +e.target.value;
+  document.documentElement.style.setProperty('--editor-font-size', settings.fontSize + 'px');
+  persistSettings();
+});
+$('#runCodeBtn').addEventListener('click', () => {
+  const code = $('#codeEditor').value;
+  if (['html','css','javascript'].includes(currentLang)){
+    const frame = $('#sandboxFrame');
+    let html = code;
+    if (currentLang === 'css') html = `<style>${code}</style><div style="padding:20px;font-family:sans-serif">نمونه CSS</div>`;
+    if (currentLang === 'javascript') html = `<body><script>${code}<\/script></body>`;
+    frame.srcdoc = html;
+    frame.style.display = 'block';
+    $('#closePreviewBtn').style.display = 'inline-flex';
+    toast('پیش‌نمایش فعال شد');
+  } else {
+    toast(`اجرای ${currentLang.toUpperCase()} در مرورگر پشتیبانی نمی‌شود.`, 'warning');
+  }
+});
+$('#closePreviewBtn').addEventListener('click', () => {
+  $('#sandboxFrame').style.display = 'none';
+  $('#closePreviewBtn').style.display = 'none';
+});
+$('#runSandboxBtn').addEventListener('click', () => {
+  const html = $('#sbHtml').value, css = $('#sbCss').value, js = $('#sbJs').value;
+  const doc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>${css}</style></head><body>${html}<script>${js}<\/script></body></html>`;
+  const frame = $('#sandboxFrame');
+  frame.srcdoc = doc;
+  frame.style.display = 'block';
+  $('#closePreviewBtn').style.display = 'inline-flex';
+  toast('پیش‌نمایش اجرا شد');
+});
+
+function download(filename, text){
+  const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
+}
+
+/* NO-CODE BUILDER */
+const builder = {
+  mode: 'website',
+  pages: [{ id: uuid(), name: 'صفحه اصلی', elements: [] }],
+  currentPageId: null,
+  viewport: 'mobile'
+};
+builder.currentPageId = builder.pages[0].id;
+const ELEMENT_DEFAULTS = {
+  heading: { text: 'تیتر جذاب', level: 1 },
+  text: { text: 'متن توضیحی اینجا قرار می‌گیرد.' },
+  button: { text: 'دکمه', link: 'صفحه اصلی', linkType: 'page' },
+  image: { src: 'https://picsum.photos/400/220', alt: 'تصویر' },
+  navbar: { links: ['خانه', 'درباره', 'تماس'] },
+  divider: {}
+};
+function getCurrentPage(){ return builder.pages.find(p => p.id === builder.currentPageId) || builder.pages[0]; }
+function renderBuilder(){
+  $('#bPagesCount').textContent = builder.pages.length;
+  $('#bPagesList').innerHTML = builder.pages.map(p => `
+    <div class="page-item ${p.id===builder.currentPageId?'active':''}" data-bpage="${p.id}">
+      <span class="pg-icon">📄</span>
+      <span class="pg-name">${escapeHTML(p.name)}</span>
+      ${builder.pages.length > 1 ? `<button class="pg-del" data-bdelpage="${p.id}">✕</button>` : ''}
+    </div>`).join('');
+  const page = getCurrentPage();
+  $('#canvasPage').innerHTML = page.elements.length
+    ? page.elements.map(el => renderCanvasElement(el)).join('')
+    : `<div class="props-empty">این صفحه خالی است. از پالت بالا یک عنصر اضافه کن.</div>`;
+  renderBuilderPreview();
+}
+function renderCanvasElement(el){
+  const p = el.props || {};
+  let inner = '';
+  if (el.type === 'heading'){
+    const tag = 'h' + (p.level || 1);
+    inner = `<${tag} style="font-size:${p.level===1?20:p.level===2?16:14}px;font-weight:900;color:var(--text)">${escapeHTML(p.text||'')}</${tag}>`;
+  } else if (el.type === 'text'){
+    inner = `<p style="font-size:12px;line-height:1.85;color:var(--muted)">${escapeHTML(p.text||'')}</p>`;
+  } else if (el.type === 'button'){
+    inner = `<button class="btn-preview" style="display:inline-block;padding:9px 16px;border-radius:11px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;font-size:11.5px;font-weight:800;border:0">${escapeHTML(p.text||'دکمه')}</button>`;
+  } else if (el.type === 'image'){
+    inner = `<img src="${escapeHTML(p.src||'')}" alt="${escapeHTML(p.alt||'')}" style="max-width:100%;max-height:140px;border-radius:8px;margin:0 auto;display:block" onerror="this.style.opacity=.3">`;
+  } else if (el.type === 'divider'){
+    inner = `<hr style="border:0;border-top:1px solid rgba(255,255,255,.15);margin:5px 0">`;
+  } else if (el.type === 'navbar'){
+    const links = (p.links || []).map(l => `<a style="padding:5px 10px;border-radius:7px;font-size:10px;font-weight:700;background:rgba(255,255,255,.07);color:var(--text)">${escapeHTML(l)}</a>`).join('');
+    inner = `<div style="display:flex;flex-wrap:wrap;gap:5px;padding:8px;border-radius:9px;background:rgba(130,87,245,.13);border:1px solid rgba(130,87,245,.25)">${links}</div>`;
+  }
+  return `<div class="canvas-el" data-elid="${el.id}">
+    <div class="el-actions">
+      <button data-bdel="${el.id}" title="حذف">✕</button>
+      <button data-bup="${el.id}" title="بالا">↑</button>
+      <button data-bdown="${el.id}" title="پایین">↓</button>
+    </div>
+    <div class="el-content">${inner}</div>
+  </div>`;
+}
+function renderBuilderPreview(){
+  const doc = buildHTMLDocument();
+  const f = $('#builderPreviewFrame');
+  if (f.classList.contains('show')) f.srcdoc = doc;
+}
+function buildHTMLDocument(){
+  const buildPage = p => p.elements.map(el => {
+    const props = el.props || {};
+    if (el.type === 'heading') return `<h${props.level||1}>${escapeHTML(props.text||'')}</h${props.level||1}>`;
+    if (el.type === 'text') return `<p>${escapeHTML(props.text||'')}</p>`;
+    if (el.type === 'button'){
+      const href = props.linkType === 'external' ? (props.link || '#') : '#' + (props.link || '');
+      return `<a href="${escapeHTML(href)}" class="btn-preview">${escapeHTML(props.text||'دکمه')}</a>`;
+    }
+    if (el.type === 'image') return `<img src="${escapeHTML(props.src||'')}" alt="${escapeHTML(props.alt||'')}">`;
+    if (el.type === 'divider') return '<hr>';
+    if (el.type === 'navbar') return `<nav class="nav">${(props.links||[]).map(l => `<a href="#">${escapeHTML(l)}</a>`).join('')}</nav>`;
+    return '';
+  }).join('\n');
+  const pageLinks = builder.pages.map(p => `<a href="#${escapeHTML(p.name)}">${escapeHTML(p.name)}</a>`).join('');
+  const allPages = builder.pages.map((p, i) => `<section id="${escapeHTML(p.name)}" class="page-section" ${i>0?'style="display:none"':''}>${buildPage(p)}</section>`).join('');
+  return `<!DOCTYPE html>\n<html lang="fa" dir="rtl">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>PROMPTINO Built</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#0a0e1a;color:#fff;padding:20px;line-height:1.7}\n  .nav{display:flex;gap:8px;padding:12px;background:#131826;border-radius:12px;margin-bottom:20px;flex-wrap:wrap}\n  .nav a{color:#39A9FF;text-decoration:none;font-size:13px;font-weight:700;padding:6px 12px;border-radius:8px;background:rgba(57,169,255,.1)}\n  .page-section{min-height:300px}\n  h1{font-size:26px;margin:14px 0 10px;background:linear-gradient(135deg,#8257F5,#39A9FF);-webkit-background-clip:text;background-clip:text;color:transparent}\n  h2{font-size:20px;margin:12px 0 8px;color:#D9CEFF}\n  h3{font-size:16px;margin:10px 0 6px;color:#CDBDFF}\n  p{font-size:14px;margin:8px 0;color:#A5AAC0}\n  .btn-preview{display:inline-block;padding:10px 18px;border-radius:10px;background:linear-gradient(135deg,#8257F5,#39A9FF);color:#fff;text-decoration:none;font-weight:800;font-size:13px;margin:8px 0}\n  img{max-width:100%;border-radius:10px;margin:8px 0}\n  hr{border:0;border-top:1px solid #444;margin:14px 0}\n</style>\n</head>\n<body>\n<nav class="nav">${pageLinks}</nav>\n${allPages}\n</body>\n</html>`;
+}
+function addElement(type){
+  const page = getCurrentPage();
+  const el = { id: uuid(), type, props: JSON.parse(JSON.stringify(ELEMENT_DEFAULTS[type] || {})) };
+  page.elements.push(el);
+  addHistory('nocode', `افزودن ${type}`, page.name);
+  renderBuilder();
+  selectElement(el.id);
+  toast('عنصر اضافه شد');
+}
+let selectedElId = null;
+function selectElement(id){
+  $$('.canvas-el').forEach(c => c.classList.toggle('selected', c.dataset.elid === id));
+  renderProps(id);
+}
+function renderProps(id){
+  selectedElId = id;
+  const page = getCurrentPage();
+  const el = page.elements.find(x => x.id === id);
+  const panel = $('#propsPanel');
+  if (!el){ panel.innerHTML = '<div class="props-empty">یک عنصر را انتخاب کن.</div>'; return; }
+  const p = el.props;
+  let html = `<div style="font-size:11px;margin-bottom:8px;color:var(--secondary);font-weight:900">${el.type.toUpperCase()}</div>`;
+  if (el.type === 'heading'){
+    html += `<div class="prop-field"><label>متن تیتر</label><input data-prop="text" value="${escapeHTML(p.text||'')}"></div>
+      <div class="prop-field"><label>سطح</label><select data-prop="level"><option value="1" ${p.level===1?'selected':''}>H1</option><option value="2" ${p.level===2?'selected':''}>H2</option><option value="3" ${p.level===3?'selected':''}>H3</option></select></div>`;
+  } else if (el.type === 'text'){
+    html += `<div class="prop-field"><label>متن</label><textarea data-prop="text" rows="4">${escapeHTML(p.text||'')}</textarea></div>`;
+  } else if (el.type === 'button'){
+    html += `<div class="prop-field"><label>متن دکمه</label><input data-prop="text" value="${escapeHTML(p.text||'')}"></div>
+      <div class="prop-field"><label>نوع لینک</label><select data-prop="linkType"><option value="page" ${p.linkType==='page'?'selected':''}>صفحه داخلی</option><option value="external" ${p.linkType==='external'?'selected':''}>لینک خارجی</option></select></div>
+      <div class="prop-field"><label>${p.linkType==='page'?'صفحه':'URL'}</label>
+      ${p.linkType==='page' ? `<select data-prop="link">${builder.pages.map(pg => `<option value="${escapeHTML(pg.name)}" ${p.link===pg.name?'selected':''}>${escapeHTML(pg.name)}</option>`).join('')}</select>` : `<input data-prop="link" value="${escapeHTML(p.link||'#')}" placeholder="https://...">`}
+      </div>`;
+  } else if (el.type === 'image'){
+    html += `<div class="prop-field"><label>آدرس تصویر</label><input data-prop="src" value="${escapeHTML(p.src||'')}"></div>
+      <div class="prop-field"><label>متن جایگزین</label><input data-prop="alt" value="${escapeHTML(p.alt||'')}"></div>`;
+  } else if (el.type === 'navbar'){
+    html += `<div class="prop-field"><label>لینک‌ها (با کاما)</label><input data-prop="links" value="${escapeHTML((p.links||[]).join(', '))}"></div>`;
+  } else if (el.type === 'divider'){
+    html += `<div class="props-empty" style="padding:12px">جداکننده افقی.</div>`;
+  }
+  html += `<div style="margin-top:10px"><button class="btn btn-danger btn-sm btn-block" data-bdel="${el.id}">🗑 حذف</button></div>`;
+  panel.innerHTML = html;
+  panel.querySelectorAll('[data-prop]').forEach(input => {
+    input.addEventListener('input', () => {
+      const key = input.dataset.prop;
+      let val = input.value;
+      if (key === 'links') val = val.split(',').map(s => s.trim()).filter(Boolean);
+      if (key === 'level') val = +val;
+      el.props[key] = val;
+      const page = getCurrentPage();
+      $('#canvasPage').innerHTML = page.elements.map(x => renderCanvasElement(x)).join('');
+      $$('.canvas-el').forEach(c => c.classList.toggle('selected', c.dataset.elid === id));
+      if (key === 'linkType') renderProps(id);
+      renderBuilderPreview();
+    });
+  });
+}
+document.addEventListener('click', e => {
+  const mode = e.target.closest('[data-mode]');
+  if (mode){ builder.mode = mode.dataset.mode; $$('.mode-card').forEach(m => m.classList.toggle('active', m === mode)); toast('حالت: ' + (builder.mode==='website'?'سایت':'برنامه')); return; }
+  const add = e.target.closest('[data-add]');
+  if (add){ addElement(add.dataset.add); return; }
+  const bp = e.target.closest('[data-bpage]');
+  if (bp){ builder.currentPageId = bp.dataset.bpage; selectedElId = null; renderBuilder(); $('#propsPanel').innerHTML = '<div class="props-empty">یک عنصر را انتخاب کن.</div>'; return; }
+  const dp = e.target.closest('[data-bdelpage]');
+  if (dp){
+    if (builder.pages.length <= 1) return;
+    builder.pages = builder.pages.filter(p => p.id !== dp.dataset.bdelpage);
+    if (!builder.pages.find(p => p.id === builder.currentPageId)) builder.currentPageId = builder.pages[0].id;
+    renderBuilder(); toast('صفحه حذف شد','info'); return;
+  }
+  const de = e.target.closest('[data-bdel]');
+  if (de){
+    const page = getCurrentPage();
+    page.elements = page.elements.filter(x => x.id !== de.dataset.bdel);
+    renderBuilder(); $('#propsPanel').innerHTML = '<div class="props-empty">یک عنصر را انتخاب کن.</div>'; return;
+  }
+  const up = e.target.closest('[data-bup]');
+  if (up){
+    const page = getCurrentPage();
+    const idx = page.elements.findIndex(x => x.id === up.dataset.bup);
+    if (idx > 0){ [page.elements[idx-1], page.elements[idx]] = [page.elements[idx], page.elements[idx-1]]; renderBuilder(); }
+    return;
+  }
+  const dn = e.target.closest('[data-bdown]');
+  if (dn){
+    const page = getCurrentPage();
+    const idx = page.elements.findIndex(x => x.id === dn.dataset.bdown);
+    if (idx >= 0 && idx < page.elements.length - 1){ [page.elements[idx+1], page.elements[idx]] = [page.elements[idx], page.elements[idx+1]]; renderBuilder(); }
+    return;
+  }
+  const ce = e.target.closest('.canvas-el');
+  if (ce && !e.target.closest('.el-actions')){
+    selectElement(ce.dataset.elid);
+    return;
+  }
+  const vp = e.target.closest('[data-vp]');
+  if (vp){ builder.viewport = vp.dataset.vp; $$('#bViewportSeg button').forEach(b => b.classList.toggle('active', b === vp)); renderBuilder(); return; }
+});
+$('#bAddPageBtn').addEventListener('click', () => {
+  const name = prompt('نام صفحه جدید:');
+  if (!name || !name.trim()) return;
+  const p = { id: uuid(), name: name.trim(), elements: [] };
+  builder.pages.push(p);
+  builder.currentPageId = p.id;
+  renderBuilder();
+  toast('صفحه ساخته شد');
+});
+$('#bPreviewBtn').addEventListener('click', () => {
+  const f = $('#builderPreviewFrame');
+  f.classList.toggle('show');
+  if (f.classList.contains('show')){ f.srcdoc = buildHTMLDocument(); toast('پیش‌نمایش فعال شد'); }
+});
+$('#bExportBtn').addEventListener('click', () => {
+  download('promptino-site.html', buildHTMLDocument());
+  addHistory('nocode','خروجی HTML', builder.mode);
+  toast('فایل HTML دانلود شد');
+});
+$('#bResetBtn').addEventListener('click', () => {
+  confirmModal('ریست سازنده', 'همه صفحات و عناصر پاک شوند؟', () => {
+    builder.pages = [{ id: uuid(), name: 'صفحه اصلی', elements: [] }];
+    builder.currentPageId = builder.pages[0].id;
+    renderBuilder();
+    $('#propsPanel').innerHTML = '<div class="props-empty">یک عنصر را انتخاب کن.</div>';
+    toast('سازنده ریست شد');
+  });
+});
+
+/* BETA BANNERS */
+let betaTimer = null, betaInterval = null;
+function startBetaBanner(){
+  const banner = $('#betaBanner');
+  if (!banner) return;
+  if (banner.dataset.dismissed === '1') return;
+  banner.classList.remove('leaving','hidden');
+  let sec = 9;
+  $('#betaCountdown').textContent = sec;
+  clearTimeout(betaTimer); clearInterval(betaInterval);
+  betaInterval = setInterval(() => {
+    sec--;
+    $('#betaCountdown').textContent = sec > 0 ? sec : '۰';
+    if (sec <= 0) clearInterval(betaInterval);
+  }, 1000);
+  betaTimer = setTimeout(() => {
+    banner.classList.add('leaving');
+    banner.dataset.dismissed = '1';
+    setTimeout(() => banner.classList.add('hidden'), 500);
+  }, 9000);
+}
+
+let promptBetaTimer = null, promptBetaInterval = null;
+function startPromptBetaBanner(){
+  const banner = $('#promptBetaBanner');
+  if (!banner) return;
+  if (banner.dataset.dismissed === '1') return;
+  banner.classList.remove('leaving','hidden');
+  let sec = 9;
+  $('#promptBetaCountdown').textContent = sec;
+  clearTimeout(promptBetaTimer); clearInterval(promptBetaInterval);
+  promptBetaInterval = setInterval(() => {
+    sec--;
+    $('#promptBetaCountdown').textContent = sec > 0 ? sec : '۰';
+    if (sec <= 0) clearInterval(promptBetaInterval);
+  }, 1000);
+  promptBetaTimer = setTimeout(() => {
+    banner.classList.add('leaving');
+    banner.dataset.dismissed = '1';
+    setTimeout(() => banner.classList.add('hidden'), 500);
+  }, 9000);
+}
+
+/* FAVORITES / HISTORY */
+function renderFavorites(){
+  const aiList = AI_TOOLS.filter(t => favorites.ai.includes(t.id));
+  $('#favAiList').innerHTML = aiList.length ? aiList.map((t,i) => aiCardHTML(t,i)).join('') : `<div class="empty-state"><h4>ابزاری ذخیره نشده</h4><p>از بخش AI ستاره بزن.</p></div>`;
+  const prList = favorites.prompts;
+  $('#favPromptList').innerHTML = prList.length ? prList.map((p,i) => `<div class="list-item"><div class="list-item-main"><strong>${escapeHTML(p.title)}</strong><small>${escapeHTML(p.text.slice(0,80))}...</small></div><button class="icon-btn" data-copy-saved="${i}">📋</button><button class="icon-btn" data-del-saved="${i}">✕</button></div>`).join('') : `<div class="empty-state"><h4>پرامپتی ذخیره نشده</h4><p>از پرامپت‌ساز ذخیره کن.</p></div>`;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-favtab]');
+  if (t){
+    $$('[data-favtab]').forEach(b => b.classList.toggle('active', b === t));
+    $('#favAiList').classList.toggle('hidden', t.dataset.favtab !== 'ai');
+    $('#favPromptList').classList.toggle('hidden', t.dataset.favtab !== 'prompts');
+  }
+  const c = e.target.closest('[data-copy]');
+  if (c){ navigator.clipboard.writeText(c.dataset.copy).then(() => toast('کپی شد')); }
+  const cl = e.target.closest('[data-clear]');
+  if (cl){
+    const k = cl.dataset.clear;
+    if (k === 'history'){
+      confirmModal('پاک کردن تاریخچه', 'مطمئنی؟', () => { history = []; persistHistory(); renderHomeRecent(); if (currentPage==='history') renderHistory(); toast('تاریخچه پاک شد','info'); });
+    } else if (k === 'favorites'){
+      confirmModal('پاک کردن علاقه‌مندی‌ها', 'همه ذخیره‌ها حذف شوند؟', () => { favorites = { ai:[], prompts:[] }; persistFav(); renderAIHub(); renderHomeFavorites(); renderSavedPrompts(); renderFavorites(); toast('پاک شد','info'); });
+    } else if (k === 'all'){
+      confirmModal('ریست کامل', 'همه چیز پاک شود؟', () => {
+        localStorage.removeItem('promptino:settings');
+        localStorage.removeItem('promptino:favorites');
+        localStorage.removeItem('promptino:history');
+        location.reload();
+      });
+    }
+  }
+});
+function renderHistory(){
+  const c = $('#historyList');
+  if (!history.length){ c.innerHTML = `<div class="empty-state"><h4>تاریخچه خالی است</h4><p>وقتی از ابزارها استفاده کنی اینجا ثبت می‌شود.</p></div>`; return; }
+  c.innerHTML = history.map(h => `<div class="list-item"><span style="width:7px;height:7px;border-radius:50%;background:var(--secondary);box-shadow:0 0 12px var(--secondary);flex-shrink:0"></span><div class="list-item-main"><strong>${escapeHTML(h.title)}</strong><small>${escapeHTML(h.meta||'')} • ${formatDate(h.ts)}</small></div></div>`).join('');
+}
+
+/* SETTINGS */
+function applySettings(){
+  document.body.classList.toggle('light', settings.theme === 'light');
+  document.body.classList.toggle('no-anim', !settings.animations);
+  document.documentElement.style.setProperty('--editor-font-size', settings.fontSize + 'px');
+  $$('#themeSeg button').forEach(b => b.classList.toggle('active', b.dataset.theme === settings.theme));
+  const sw = $('#animSwitch'); if (sw) sw.classList.toggle('on', settings.animations);
+  const fr = $('#fontSizeSetting'); if (fr) fr.value = settings.fontSize;
+  const f2 = $('#fontSizeRange'); if (f2) f2.value = settings.fontSize;
+}
+document.addEventListener('click', e => {
+  const th = e.target.closest('[data-theme]');
+  if (th){ settings.theme = th.dataset.theme; persistSettings(); applySettings(); toast('تم تغییر کرد'); return; }
+});
+$('#animSwitch').addEventListener('click', () => {
+  settings.animations = !settings.animations; persistSettings(); applySettings();
+  toast(settings.animations ? 'انیمیشن فعال' : 'انیمیشن غیرفعال','info');
+});
+$('#fontSizeSetting').addEventListener('input', e => {
+  settings.fontSize = +e.target.value; persistSettings();
+  document.documentElement.style.setProperty('--editor-font-size', settings.fontSize + 'px');
+});
+
+/* SEARCH */
+function openSearch(){
+  const back = document.createElement('div');
+  back.className = 'overlay';
+  back.innerHTML = `<div class="search-panel">
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" placeholder="جستجو..." autocomplete="off">
+      <button class="icon-btn" id="searchClose">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>`;
+  document.body.appendChild(back);
+  const input = back.querySelector('#searchInput');
+  const results = back.querySelector('#searchResults');
+  const close = () => back.remove();
+  back.querySelector('#searchClose').addEventListener('click', close);
+  back.addEventListener('click', e => { if (e.target === back) close(); });
+  input.focus();
+  const allItems = () => {
+    const items = [];
+    AI_TOOLS.forEach(t => items.push({ type:'ai', title: t.name, subtitle: t.company, icon:'🤖', action: () => { window.open(t.url, '_blank', 'noopener'); addHistory('ai', t.name, t.url); close(); } }));
+    PROMPT_TEMPLATES.forEach(t => items.push({ type:'prompt', title: t.title, subtitle: t.text.slice(0,80), icon: t.icon, action: () => { close(); navigate('prompt'); setTimeout(() => switchToCustomWithText(t.text), 100); } }));
+    Object.keys(CODE_TEMPLATES).forEach(l => items.push({ type:'lang', title: l.toUpperCase(), subtitle: 'زبان برنامه‌نویسی', icon:'💻', action: () => { close(); navigate('code'); currentLang = l; $('#codeLang').value = l; $('#codeEditor').value = CODE_TEMPLATES[l] || ''; updateCodeEditor(); } }));
+    favorites.prompts.forEach(p => items.push({ type:'saved', title: p.title, subtitle: p.text.slice(0,60), icon:'⭐', action: () => { close(); navigate('prompt'); setTimeout(() => switchToCustomWithText(p.text), 100); } }));
+    return items;
+  };
+  const render = (q) => {
+    const items = allItems();
+    const filtered = q ? items.filter(it => (it.title + ' ' + it.subtitle).toLowerCase().includes(q.toLowerCase())) : items.slice(0,20);
+    if (!filtered.length){ results.innerHTML = `<div class="search-empty">نتیجه‌ای یافت نشد.</div>`; return; }
+    results.innerHTML = filtered.slice(0,40).map((it, i) => `<div class="search-result" data-sr="${i}"><div class="sr-icon">${it.icon}</div><div style="min-width:0;flex:1"><strong>${escapeHTML(it.title)}</strong><small>${escapeHTML(it.subtitle)}</small></div><span class="sr-type">${it.type}</span></div>`).join('');
+    results.querySelectorAll('.search-result').forEach(el => el.addEventListener('click', () => filtered[+el.dataset.sr].action()));
+  };
+  render('');
+  input.addEventListener('input', () => render(input.value));
+  input.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+}
+$('#searchOpenBtn').addEventListener('click', openSearch);
+$('#homeSearchTrigger').addEventListener('click', openSearch);
+$('#homeSearchTrigger').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSearch(); } });
+
+/* MYKET ALIVE */
+function initMyketAlive(){
+  const host = document.getElementById('myketAlive');
+  if (!host || host.dataset.initialized === '1') return;
+  host.dataset.initialized = '1';
+  host.addEventListener('click', function(){
+    const r = document.createElement('span');
+    r.className = 'myket-ripple';
+    this.appendChild(r);
+    setTimeout(() => r.remove(), 900);
+  });
+  const canvas = document.createElement('canvas');
+  canvas.style.cssText = 'position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);pointer-events:none;z-index:0;';
+  host.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0;
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const particles = [];
+  let raf;
+  const resize = () => {
+    const r = host.getBoundingClientRect();
+    W = r.width + 60; H = r.height + 60;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  };
+  resize();
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(host);
+  for (let i = 0; i < 22; i++) particles.push({
+    angle: Math.random() * Math.PI * 2,
+    radius: 45 + Math.random() * 60,
+    speed: (Math.random() * 0.006 + 0.002) * (Math.random() < .5 ? 1 : -1),
+    size: Math.random() * 2.2 + 0.8,
+    alpha: Math.random() * 0.5 + 0.35,
+    drift: Math.random() * 1.6 + 0.6,
+    phase: Math.random() * Math.PI * 2
+  });
+  const loop = (t) => {
+    ctx.clearRect(0, 0, W, H);
+    const time = t * 0.001;
+    const cx = W / 2, cy = H / 2;
+    particles.forEach(p => {
+      p.angle += p.speed;
+      const r = p.radius + Math.sin(time * p.drift + p.phase) * 8;
+      const x = cx + Math.cos(p.angle) * r;
+      const y = cy + Math.sin(p.angle) * r;
+      const twinkle = 0.5 + Math.sin(time * 2 + p.phase) * 0.5;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, p.size * 4);
+      g.addColorStop(0, 'rgba(182,233,255,' + (p.alpha * twinkle) + ')');
+      g.addColorStop(0.5, 'rgba(0,176,255,' + (p.alpha * 0.6 * twinkle) + ')');
+      g.addColorStop(1, 'rgba(0,145,234,0)');
+      ctx.beginPath(); ctx.fillStyle = g; ctx.arc(x, y, p.size * 4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.fillStyle = 'rgba(220,245,255,' + (p.alpha * twinkle) + ')'; ctx.arc(x, y, p.size, 0, Math.PI * 2); ctx.fill();
+    });
+    raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAnimationFrame(raf);
+    else raf = requestAnimationFrame(loop);
+  });
+}
+
+/* INIT */
+function renderAll(){
+  renderAIHub();
+  renderHomeFavorites();
+  renderHomeRecent();
+  renderBuilder();
+  updateCodeEditor();
+  renderPromptTab();
+  renderSavedPrompts();
+}
+applySettings();
+
+})();
+</script>
+</body>
+</html>
