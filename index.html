@@ -353,6 +353,24 @@ html[dir="ltr"] .switch.on::after{transform:translateX(19px)}
 .contact-body strong{display:block;font-size:11.5px}
 .contact-body span{display:block;font-size:11px;color:var(--muted);direction:ltr;text-align:left;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .contact-actions{display:flex;gap:5px;flex-wrap:wrap}
+.support-intro{margin-bottom:12px;text-align:center;padding:22px}
+.support-intro-icon{width:54px;height:54px;margin:0 auto 10px;border-radius:18px;display:grid;place-items:center;font-size:27px;color:#fff;background:linear-gradient(135deg,var(--primary),var(--secondary));box-shadow:0 10px 30px rgba(130,87,245,.32);animation:supportFloat 3s ease-in-out infinite}
+.support-intro h3{font-size:15px;font-weight:900;margin-bottom:5px}
+.support-intro p{max-width:560px;margin:auto;color:var(--muted);font-size:11.5px;line-height:2}
+.support-form{display:grid;gap:13px}
+.support-submit{min-height:48px}
+.support-privacy{font-size:10px;color:var(--muted-2);text-align:center;line-height:1.8}
+.support-error{font-size:11px;color:#FF8CA0;text-align:center;line-height:1.8}
+.support-success{padding:25px 18px;text-align:center;border-color:rgba(59,232,176,.32);animation:supportSuccessIn .65s cubic-bezier(.22,.8,.28,1) both}
+.support-success h3{font-size:20px;font-weight:900;margin:10px 0 7px;color:var(--success)}
+.support-success p{font-size:12px;line-height:2.1;color:var(--muted);margin:0 auto 18px;max-width:560px}
+.support-success .btn{margin-top:8px}
+.support-success-orbit{width:76px;height:76px;border-radius:50%;margin:0 auto;display:grid;place-items:center;border:1px solid rgba(59,232,176,.45);background:radial-gradient(circle,rgba(59,232,176,.22),rgba(59,232,176,.04));box-shadow:0 0 35px rgba(59,232,176,.18);animation:supportPulse 2.4s ease-in-out infinite}
+.support-success-orbit span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#071A15;background:linear-gradient(135deg,#3BE8B0,#9BFFDB);font-size:25px;font-weight:900;box-shadow:0 0 24px rgba(59,232,176,.4)}
+@keyframes supportFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes supportPulse{0%,100%{transform:scale(1);box-shadow:0 0 25px rgba(59,232,176,.14)}50%{transform:scale(1.06);box-shadow:0 0 42px rgba(59,232,176,.3)}}
+@keyframes supportSuccessIn{from{opacity:0;transform:translateY(22px) scale(.97);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@media(max-width:600px){.support-form .form-grid{grid-template-columns:1fr}.support-form .form-grid .field{grid-column:1/-1}}
 
 /* BOTTOM NAV */
 .bottom-nav{position:fixed;z-index:120;left:50%;bottom:calc(9px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(620px,calc(100% - 16px));display:grid;grid-template-columns:repeat(6,1fr);padding:6px;border-radius:24px;background:rgba(15,19,38,.78);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:0 20px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}
@@ -874,6 +892,12 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation-duration:.
             </span>
             <strong>انتشار در مایکت</strong><small>تقدیر و تشکر</small>
           </button>
+          <button class="glass-card more-card stagger" style="--i:7" data-nav="support">
+            <span class="more-icon" style="background:linear-gradient(135deg,rgba(130,87,245,.32),rgba(57,169,255,.2));border-color:rgba(130,87,245,.42)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><path d="M4 13H3a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h3v-7H4Zm16 0h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-3v-7h2Z"/><path d="M12 21h2"/></svg>
+            </span>
+            <strong>پشتیبانی و ارسال پیام</strong><small>سؤال، مشکل یا انتقاد</small>
+          </button>
         </div>
       </div>
     </section>
@@ -935,6 +959,58 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation-duration:.
           <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
           <div class="contact-body"><strong>آیدی ایتا</strong><span>msa10001</span></div>
           <div class="contact-actions"><button class="btn btn-ghost btn-sm" data-copy="msa10001">📋 کپی</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-support">
+      <div class="page-inner">
+        <div class="section-head" style="margin-top:0"><div><h2>پشتیبانی</h2><p>پیام، سؤال، مشکل یا پیشنهادت را برای ما بفرست</p></div></div>
+        <div class="glass-card card-pad support-intro">
+          <div class="support-intro-icon">✦</div>
+          <h3>در کنار تو هستیم</h3>
+          <p>پیامت را ثبت کن تا به ایمیل تیم PROMPTINO ارسال شود. برای اینکه بتوانیم در صورت نیاز پیگیری کنیم، راه ارتباطی‌ات را هم وارد کن.</p>
+        </div>
+        <form id="supportForm" class="glass-card card-pad support-form" action="https://formspree.io/f/meaaebpz" method="POST">
+          <input type="hidden" name="_subject" value="پیام جدید از بخش پشتیبانی PROMPTINO">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="supportName">نام شما</label>
+              <input class="input" id="supportName" name="name" type="text" maxlength="70" placeholder="نام خود را وارد کنید" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="supportMessenger">پیام‌رسان مورد استفاده</label>
+              <select class="select" id="supportMessenger" name="messenger" required>
+                <option value="">انتخاب پیام‌رسان</option>
+                <option value="ایتا">ایتا</option>
+                <option value="بله">بله</option>
+                <option value="روبیکا">روبیکا</option>
+                <option value="تلگرام">تلگرام</option>
+                <option value="واتساپ">واتساپ</option>
+                <option value="سایر">سایر</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="supportMessengerId">آیدی یا راه ارتباطی</label>
+              <input class="input" id="supportMessengerId" name="messenger_id" type="text" maxlength="100" placeholder="مثلاً @username" required>
+            </div>
+            <div class="field full">
+              <label for="supportMessage">متن پیام</label>
+              <textarea class="textarea" id="supportMessage" name="message" rows="6" maxlength="3000" placeholder="سؤال، مشکل، انتقاد یا پیشنهادت را بنویس..." required></textarea>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block support-submit" id="supportSubmit" type="submit">
+            <span>ارسال پیام</span><span aria-hidden="true">➤</span>
+          </button>
+          <p class="support-privacy">اطلاعات این فرم فقط برای بررسی پیام پشتیبانی ارسال می‌شود.</p>
+          <p class="support-error hidden" id="supportError" role="alert">ارسال پیام انجام نشد. لطفاً اتصال اینترنت را بررسی کن و دوباره تلاش کن.</p>
+        </form>
+        <div class="glass-card support-success hidden" id="supportSuccess" role="status" aria-live="polite">
+          <div class="support-success-orbit"><span>✓</span></div>
+          <h3>درخواست شما ثبت شد!</h3>
+          <p>لطفاً سؤال یا مشکل خود را در قسمت نظرات برنامه در مایکت ثبت کنید تا در سریع‌ترین زمان ممکن در همان‌جا به شما پاسخ بدهیم.</p>
+          <a class="btn btn-primary btn-block" href="https://myket.ir/app/com.pramptino.yourapp" target="_blank" rel="noopener">ثبت نظر در مایکت <span aria-hidden="true">↗</span></a>
+          <button class="btn btn-ghost btn-block" type="button" id="supportNewMessage">ارسال پیام جدید</button>
         </div>
       </div>
     </section>
@@ -1139,10 +1215,10 @@ function confirmModal(title, msg, onConfirm){
 const PAGE_TITLES = {
   home:'خانه', ai:'هوش مصنوعی', prompt:'پرامپت‌ساز', code:'کدنویسی',
   nocode:'ساخت بدون کد', more:'بیشتر', settings:'تنظیمات', about:'درباره ما',
-  contact:'ارتباط با ما', favorites:'علاقه‌مندی‌ها', history:'تاریخچه',
+  contact:'ارتباط با ما', support:'پشتیبانی', favorites:'علاقه‌مندی‌ها', history:'تاریخچه',
   privacy:'حریم خصوصی', myket:'انتشار در مایکت'
 };
-const SUB_PAGES = ['settings','about','contact','favorites','history','privacy','myket'];
+const SUB_PAGES = ['settings','about','contact','support','favorites','history','privacy','myket'];
 let currentPage = 'home';
 
 function navigate(name){
@@ -1175,6 +1251,41 @@ document.addEventListener('click', e => {
   if (navEl) { e.preventDefault(); navigate(navEl.dataset.nav); }
 });
 $('#backBtn').addEventListener('click', () => navigate('more'));
+
+const supportForm = $('#supportForm');
+if (supportForm){
+  supportForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const submit = $('#supportSubmit');
+    const error = $('#supportError');
+    error.classList.add('hidden');
+    submit.disabled = true;
+    submit.innerHTML = '<span>در حال ارسال...</span><span aria-hidden="true">◌</span>';
+    try{
+      const response = await fetch(supportForm.action, {
+        method:'POST',
+        body:new FormData(supportForm),
+        headers:{'Accept':'application/json'}
+      });
+      if(!response.ok) throw new Error('Form submission failed');
+      supportForm.classList.add('hidden');
+      $('#supportSuccess').classList.remove('hidden');
+      $('#supportSuccess').scrollIntoView({behavior:'smooth',block:'center'});
+    }catch(err){
+      error.classList.remove('hidden');
+    }finally{
+      submit.disabled = false;
+      submit.innerHTML = '<span>ارسال پیام</span><span aria-hidden="true">➤</span>';
+    }
+  });
+  $('#supportNewMessage').addEventListener('click', () => {
+    supportForm.reset();
+    $('#supportSuccess').classList.add('hidden');
+    supportForm.classList.remove('hidden');
+    $('#supportError').classList.add('hidden');
+    supportForm.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+}
 
 /* SPLASH */
 const splashCanvas = $('#splashParticles');
